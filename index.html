@@ -1,0 +1,2826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Arnab Mali – Visual Diaries</title>
+  <meta name="description"
+    content="Explore ARNABVISUALS by Arnab Mali — a cinematic photography portfolio featuring landscapes, travel stories, mountains and visual diaries.">
+  <meta name="description"
+    content="Visual Diaries, a personal photography collection by Arnab Mali from West Bengal, India.">
+  <!-- SOCIAL MEDIA PREVIEW -->
+  <meta property="og:title" content="ARNABVISUALS — Arnab Mali Photography">
+  <meta property="og:description"
+    content="Explore cinematic photography, landscapes, mountains and travel stories by Arnab Mali.">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ARNABVISUALS — Arnab Mali Photography">
+  <meta name="twitter:description" content="Explore cinematic photography, landscapes and travel stories.">
+  <!-- SEARCH ENGINE INDEXING -->
+  <meta name="robots" content="index, follow">
+  <meta name="googlebot" content="index, follow">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&family=Manrope:wght@300;400;500&family=Cormorant+Garamond:wght@300;400;500&family=Cinzel:wght@400;500;600&family=Italianno&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --ch: #1a1a19;
+      --ink: #ecE9e2;
+      --mut: #8d8b86;
+      --line: #2c2c2a;
+      --serif: 'Newsreader', Georgia, serif;
+      --sans: 'Manrope', system-ui, sans-serif;
+      color-scheme: dark;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px)
+    }
+
+    html {
+      scroll-padding-top: env(safe-area-inset-top, 0px)
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 300 16px/1.7 var(--sans);
+      -webkit-font-smoothing: antialiased
+    }
+
+    body.lock {
+      overflow: hidden
+    }
+
+    a {
+      color: inherit
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px
+    }
+
+    img {
+      display: block;
+      max-width: 100%
+    }
+
+    .serif {
+      font-family: var(--serif);
+      font-weight: 300
+    }
+
+    nav {
+      position: fixed;
+      top: env(safe-area-inset-top, 0px);
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px clamp(18px, 4vw, 56px);
+      mix-blend-mode: difference;
+      color: #fff;
+      font-size: 13px;
+      letter-spacing: .14em
+    }
+
+    nav a {
+      text-decoration: none;
+      margin-left: clamp(14px, 2.4vw, 34px)
+    }
+
+    nav a:first-child {
+      margin: 0;
+      font-weight: 500
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0 0 auto;
+      height: env(safe-area-inset-top, 0px);
+      z-index: 29;
+      background: var(--bg)
+    }
+
+    #top {
+      position: relative;
+      height: 100vh;
+      height: 100svh;
+      min-height: 560px;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end
+    }
+
+    #top .bg {
+      position: absolute;
+      inset: -8% 0;
+      width: 100%;
+      height: 116%;
+      object-fit: cover;
+      filter: brightness(.8)
+    }
+
+    #top::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 11, 11, .9), transparent 55%)
+    }
+
+    .hero {
+      position: relative;
+      z-index: 2;
+      padding: 0 clamp(18px, 4vw, 56px) 9vh;
+      width: 100%
+    }
+
+    .hero small {
+      display: block;
+      color: var(--mut);
+      font-size: 13px;
+      letter-spacing: .12em;
+      margin-bottom: 18px
+    }
+
+    h1 {
+      font: 300 clamp(54px, 13.5vw, 220px)/.88 var(--serif);
+      margin: 0;
+      letter-spacing: -.025em
+    }
+
+    h1 .l {
+      display: block;
+      overflow: hidden;
+      padding-bottom: .08em
+    }
+
+    h1 .l span {
+      display: inline-block
+    }
+
+    .hero p.sub {
+      margin: 26px 0 0;
+      font-size: 14px;
+      letter-spacing: .2em;
+      max-width: 30ch
+    }
+
+    .hero .q {
+      font: italic 300 clamp(20px, 2.4vw, 32px)/1.3 var(--serif);
+      margin: 22px 0 0;
+      max-width: 24ch
+    }
+
+    .scroll {
+      position: absolute;
+      right: clamp(18px, 4vw, 56px);
+      bottom: 9vh;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      letter-spacing: .2em;
+      writing-mode: vertical-rl
+    }
+
+    .scroll i {
+      width: 1px;
+      height: 64px;
+      background: linear-gradient(var(--ink), transparent);
+      animation: dr 2.2s ease-in-out infinite;
+      transform-origin: top
+    }
+
+    @keyframes dr {
+      0% {
+        transform: scaleY(0)
+      }
+
+      60% {
+        transform: scaleY(1)
+      }
+
+      100% {
+        transform: scaleY(1);
+        opacity: 0
+      }
+    }
+
+    section {
+      padding: clamp(80px, 14vh, 170px) clamp(18px, 4vw, 56px)
+    }
+
+    h2 {
+      font: 300 clamp(38px, 7vw, 110px)/.95 var(--serif);
+      margin: 0 0 clamp(40px, 7vh, 80px);
+      letter-spacing: -.02em
+    }
+
+    .statement {
+      min-height: 100vh;
+      display: flex;
+      align-items: center
+    }
+
+    .statement p {
+      font: 300 clamp(28px, 5vw, 74px)/1.12 var(--serif);
+      max-width: 20ch;
+      margin: 0
+    }
+
+    .statement .w {
+      opacity: .18
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(14px, 2.4vw, 36px);
+      align-items: start
+    }
+
+    .card {
+      position: relative;
+      display: block;
+      width: 100%;
+      text-align: left
+    }
+
+    .frame {
+      overflow: hidden;
+      background: var(--ch)
+    }
+
+    .frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.1s cubic-bezier(.2, .7, .2, 1)
+    }
+
+    .card:hover .frame img,
+    .card:focus-visible .frame img {
+      transform: scale(1.06)
+    }
+
+    .cap {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 12px;
+      font-size: 13px;
+      color: var(--mut)
+    }
+
+    .cap b {
+      font: 400 20px/1.2 var(--serif);
+      color: var(--ink)
+    }
+
+    .c1 {
+      grid-column: 1/8
+    }
+
+    .c1 .frame {
+      aspect-ratio: 4/5
+    }
+
+    .c2 {
+      grid-column: 9/13;
+      margin-top: 18vh
+    }
+
+    .c2 .frame {
+      aspect-ratio: 3/4
+    }
+
+    .c3 {
+      grid-column: 2/6;
+      margin-top: -4vh
+    }
+
+    .c3 .frame {
+      aspect-ratio: 1
+    }
+
+    .c4 {
+      grid-column: 6/13;
+      margin-top: 10vh
+    }
+
+    .c4 .frame {
+      aspect-ratio: 16/10
+    }
+
+    .c5 {
+      grid-column: 1/5
+    }
+
+    .c5 .frame {
+      aspect-ratio: 3/4
+    }
+
+    .c6 {
+      grid-column: 7/13;
+      margin-top: 8vh
+    }
+
+    .c6 .frame {
+      aspect-ratio: 4/5
+    }
+
+    #albums {
+      padding-left: 0;
+      padding-right: 0;
+      overflow: hidden
+    }
+
+    #albums h2 {
+      padding: 0 clamp(18px, 4vw, 56px)
+    }
+
+    .track {
+      display: flex;
+      gap: clamp(16px, 2.4vw, 34px);
+      padding: 0 clamp(18px, 4vw, 56px);
+      width: max-content
+    }
+
+    .alb {
+      flex: 0 0 min(74vw, 420px)
+    }
+
+    .alb .frame {
+      aspect-ratio: 4/5
+    }
+
+    .alb p {
+      margin: 6px 0 0;
+      font-size: 14px;
+      color: var(--mut);
+      max-width: 34ch
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: clamp(24px, 6vw, 100px);
+      align-items: start
+    }
+
+    .ph {
+      aspect-ratio: 3/4;
+      background: repeating-linear-gradient(135deg, var(--ch) 0 14px, #151514 14px 28px);
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--mut);
+      font-size: 13px;
+      padding: 20px;
+      position: sticky;
+      top: 90px
+    }
+
+    .about p {
+      max-width: 56ch;
+      font-size: 17px
+    }
+
+    .about .lead {
+      font: 300 clamp(22px, 2.6vw, 34px)/1.35 var(--serif)
+    }
+
+    dl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin: 48px 0 0;
+      max-width: 640px
+    }
+
+    dt {
+      font: 400 22px var(--serif)
+    }
+
+    dd {
+      margin: 4px 0 0;
+      color: var(--mut);
+      font-size: 14px
+    }
+
+    form {
+      display: grid;
+      gap: 22px;
+      max-width: 620px
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--mut)
+    }
+
+    input,
+    textarea {
+      font: inherit;
+      color: var(--ink);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 10px 0;
+      border-radius: 0
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: 0;
+      border-color: var(--ink)
+    }
+
+    .btn {
+      justify-self: start;
+      border: 1px solid var(--ink);
+      padding: 14px 34px;
+      border-radius: 99px;
+      transition: background .3s, color .3s
+    }
+
+    .btn:hover {
+      background: var(--ink);
+      color: var(--bg)
+    }
+
+    .note {
+      font-size: 14px;
+      color: var(--mut);
+      min-height: 1.5em
+    }
+
+    .contact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(24px, 6vw, 100px)
+    }
+
+    .soc a,
+    .soc span {
+      display: block;
+      font: 300 clamp(24px, 3vw, 38px)/1.5 var(--serif)
+    }
+
+    .soc span {
+      color: var(--mut)
+    }
+
+    .soc small {
+      font: 300 13px var(--sans)
+    }
+
+    .soc a.contact-link {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 14px 0;
+      font: inherit;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--line);
+      transition: color .3s ease, transform .3s ease;
+    }
+
+    .soc a.contact-link:hover {
+      color: #c5a46d;
+      transform: translateX(5px);
+    }
+
+    .contact-link i {
+      width: 28px;
+      text-align: center;
+      font-size: 22px;
+      color: #c5a46d;
+    }
+
+    .contact-link strong {
+      display: block;
+      font: 400 18px var(--serif);
+    }
+
+    .contact-link small {
+      display: block;
+      margin-top: 4px;
+      color: var(--mut);
+      font: 12px var(--sans);
+    }
+
+    footer {
+      padding: 60px clamp(18px, 4vw, 56px) 40px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 24px;
+      color: var(--mut);
+      font-size: 14px
+    }
+
+    #fsoc {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    #fsoc a {
+      color: #c5a46d;
+      font-size: 21px;
+      text-decoration: none;
+      transition: color .3s ease, transform .3s ease;
+    }
+
+    #fsoc a:hover {
+      color: #c5a46d;
+      transform: translateY(-3px);
+    }
+
+    footer b {
+      display: block;
+      font: 300 clamp(30px, 5vw, 56px)/1 var(--serif);
+      color: var(--ink);
+      margin-bottom: 10px
+    }
+
+    #view,
+    #lb {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none
+    }
+
+    #view {
+      background: var(--bg);
+      overflow: auto;
+      padding: 90px clamp(18px, 4vw, 56px) 60px
+    }
+
+    #view.on,
+    #lb.on {
+      display: block
+    }
+
+    #view h2 {
+      margin-bottom: 12px
+    }
+
+    .vhead {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      color: var(--mut)
+    }
+
+    .back {
+      position: fixed;
+      top: calc(18px + env(safe-area-inset-top, 0px));
+      left: clamp(18px, 4vw, 56px);
+      z-index: 51;
+      font-size: 13px;
+      letter-spacing: .14em;
+      padding: 10px 0
+    }
+
+    .mas {
+      columns: 3 280px;
+      column-gap: clamp(14px, 2vw, 28px)
+    }
+
+    .mas .card {
+      margin-bottom: clamp(14px, 2vw, 28px);
+      break-inside: avoid
+    }
+
+    .mas .frame {
+      aspect-ratio: auto
+    }
+
+    .mas img {
+      height: auto
+    }
+
+    #lb {
+      background: rgba(6, 6, 6, .97);
+      touch-action: pan-y
+    }
+
+    #lb figure {
+      margin: 0;
+      position: absolute;
+      inset: 64px 72px 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    #lb img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+
+      opacity: 1;
+      transform: scale(1);
+      transform-origin: center;
+
+      transition:
+        opacity .4s ease,
+        transform .55s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    #lb figcaption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -64px;
+      text-align: center;
+      font: 300 20px var(--serif)
+    }
+
+    #lb figcaption small {
+      display: block;
+      font: 300 12px var(--sans);
+      color: var(--mut)
+    }
+
+    #lb button {
+      position: absolute;
+      z-index: 2;
+      padding: 14px 18px;
+      font-size: 13px;
+      letter-spacing: .14em
+    }
+
+    .x {
+      top: calc(10px + env(safe-area-inset-top, 0px));
+      right: 10px
+    }
+
+    .pv {
+      left: 4px;
+      top: 50%
+    }
+
+    .nx {
+      right: 4px;
+      top: 50%
+    }
+
+    #cur {
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 60;
+      width: 84px;
+      height: 84px;
+      margin: -42px 0 0 -42px;
+      border-radius: 50%;
+      background: var(--ink);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      letter-spacing: .14em;
+      pointer-events: none;
+      transform: scale(0);
+      opacity: 0
+    }
+
+    @media(max-width:760px) {
+
+      .c1,
+      .c2,
+      .c3,
+      .c4,
+      .c5,
+      .c6 {
+        grid-column: 1/-1;
+        margin-top: 0
+      }
+
+      .c2,
+      .c3,
+      .c5 {
+        grid-column: 3/13
+      }
+
+      .grid {
+        row-gap: 40px
+      }
+
+      .about,
+      .contact {
+        grid-template-columns: 1fr
+      }
+
+      .ph {
+        position: static
+      }
+
+      #lb figure {
+        inset: 60px 8px 90px
+      }
+
+      .pv,
+      .nx {
+        top: auto;
+        bottom: 10px
+      }
+
+      .scroll {
+        display: none
+      }
+
+      nav {
+        font-size: 11px
+      }
+    }
+
+    /* ARNABVISUALS — FULLSCREEN PHOTO VIEWER */
+
+    #lb.on {
+      display: block !important;
+      position: fixed !important;
+      top: 0 !important;
+      left: 0 !important;
+      right: 0 !important;
+      bottom: 0 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      height: 100dvh !important;
+      z-index: 99999 !important;
+      background: #050505 !important;
+    }
+
+    #lb figure {
+      position: absolute !important;
+      inset: 65px 75px 85px !important;
+      margin: 0 !important;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #lb img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    @media (max-width: 760px) {
+      #lb figure {
+        inset: 65px 12px 100px !important;
+      }
+    }
+
+    /* ARNABVISUALS CINEMATIC HERO */
+
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Italianno&display=swap');
+
+    #top {
+      align-items: center;
+      min-height: 650px;
+      background: #080b0c;
+    }
+
+    #top .bg {
+      filter: brightness(.66) contrast(1.12);
+    }
+
+    #top::after {
+      z-index: 1;
+      background:
+        linear-gradient(90deg,
+          rgba(3, 7, 9, .82) 0%,
+          rgba(3, 7, 9, .43) 48%,
+          rgba(3, 7, 9, .05) 100%),
+        linear-gradient(0deg,
+          rgba(3, 7, 9, .42),
+          transparent 45%);
+    }
+
+    .hero {
+      padding: 0 clamp(24px, 8vw, 120px);
+      padding-bottom: 0;
+      max-width: 1100px;
+    }
+
+    .hero small {
+      color: #e7c18b;
+      letter-spacing: .32em;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .brand-title {
+      display: flex;
+      flex-wrap: wrap;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(55px, 9vw, 132px);
+      font-weight: 300;
+      line-height: .95;
+      letter-spacing: -.045em;
+      color: #f2eee6;
+    }
+
+    .brand-title .gold {
+      color: #d9953e;
+    }
+
+    .hero p.sub {
+      margin-top: 26px;
+      max-width: none;
+      font-size: clamp(10px, 1vw, 14px);
+      letter-spacing: .22em;
+    }
+
+    .hero .q {
+      font-family: 'Italianno', cursive;
+      font-size: clamp(34px, 4vw, 55px);
+      margin-top: 32px;
+      max-width: none;
+      color: #f3e7d7;
+    }
+
+    @media(max-width:760px) {
+      .hero {
+        padding: 0 22px 0;
+      }
+
+      .brand-title {
+        font-size: clamp(49px, 12vw, 85px);
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .hero p.sub {
+        line-height: 2;
+        letter-spacing: .12em;
+      }
+
+      .hero .q {
+        font-size: 38px;
+      }
+
+      #top .bg {
+        object-position: 60% center;
+      }
+    }
+
+    /* ARNABVISUALS — reference-matched editorial hero title */
+    .hero {
+      max-width: 1120px;
+      padding: 0 clamp(24px, 6.5vw, 112px) 8vh;
+    }
+
+    .hero small {
+      color: #e9ad58;
+      letter-spacing: .24em;
+      margin-bottom: 24px;
+    }
+
+    .brand-title {
+      display: block;
+      width: max-content;
+      max-width: 100%;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(76px, 10.2vw, 158px);
+      font-weight: 300;
+      line-height: .78;
+      letter-spacing: -.045em;
+      color: #f3eee6;
+      margin: 0;
+    }
+
+    .brand-title .arnab-word {
+      display: block;
+      white-space: nowrap;
+      position: relative;
+      z-index: 2;
+    }
+
+    .visuals-wrap {
+      display: block;
+      position: relative;
+      width: max-content;
+      max-width: 100%;
+      margin-left: 29%;
+      margin-top: -.015em;
+      z-index: 1;
+    }
+
+    .brand-title .gold {
+      display: block;
+      white-space: nowrap;
+      font-family: 'Cinzel', 'Cormorant Garamond', serif !important;
+      font-size: .78em;
+      font-weight: 500;
+      line-height: .9;
+      letter-spacing: -.035em;
+      color: #e99a32;
+    }
+
+    .brand-flourish {
+      display: block;
+      width: 76%;
+      height: auto;
+      margin: 3px auto 0;
+      overflow: visible;
+      fill: none;
+      stroke: #e99a32;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .hero p.sub {
+      margin: 30px 0 0 3%;
+      max-width: none;
+      white-space: nowrap;
+      font-size: clamp(10px, .95vw, 14px);
+      letter-spacing: .19em;
+    }
+
+    .hero .q {
+      display: flex;
+      align-items: center;
+      gap: clamp(16px, 2.5vw, 38px);
+      max-width: none;
+      margin: 30px 0 0;
+      white-space: nowrap;
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(26px, 3vw, 43px);
+      color: #f1e8dc;
+    }
+
+    .hero .q::before,
+    .hero .q::after {
+      content: '';
+      display: block;
+      width: clamp(38px, 8vw, 125px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d8c7ae);
+    }
+
+    .hero .q::after {
+      background: linear-gradient(90deg, #d8c7ae, transparent);
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        padding: 0 22px 11vh;
+      }
+
+      .brand-title {
+        font-size: clamp(58px, 13vw, 92px);
+      }
+
+      .visuals-wrap {
+        margin-left: 22%;
+      }
+
+      .brand-title .gold {
+        font-size: .72em;
+      }
+
+      .brand-flourish {
+        width: 72%;
+      }
+
+      .hero p.sub {
+        white-space: normal;
+        line-height: 2;
+        margin-left: 0;
+        letter-spacing: .1em;
+      }
+
+      .hero .q {
+        white-space: normal;
+        font-size: clamp(27px, 7vw, 38px);
+        gap: 10px;
+      }
+
+      .hero .q::before,
+      .hero .q::after {
+        width: 22px;
+        flex: 0 0 22px;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .brand-title {
+        font-size: 54px;
+      }
+
+      .visuals-wrap {
+        margin-left: 17%;
+      }
+
+      .brand-title .gold {
+        font-size: .68em;
+      }
+    }
+
+    /* ARNABVISUALS — PREMIUM CINEMATIC GALLERY */
+
+    .alb {
+      position: relative;
+      border: 1px solid rgba(217, 149, 62, .18);
+      border-radius: 9px;
+      overflow: hidden;
+      background: #10100f;
+      transition:
+        border-color .4s ease,
+        box-shadow .4s ease,
+        transform .4s ease;
+    }
+
+    .alb .frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .alb .frame img {
+      transition: transform 1s cubic-bezier(.2, .7, .2, 1),
+        filter .5s ease;
+    }
+
+    .alb:hover {
+      border-color: #D9953E;
+      box-shadow: 0 12px 35px rgba(217, 149, 62, .13);
+      transform: translateY(-6px);
+    }
+
+    .alb:hover .frame img {
+      transform: scale(1.07);
+      filter: brightness(.82);
+    }
+
+    .alb .cap {
+      padding: 15px 14px 5px;
+      align-items: center;
+    }
+
+    .alb .cap b {
+      font-size: 23px;
+      color: #f2eee6;
+      transition: color .3s ease;
+    }
+
+    .alb:hover .cap b {
+      color: #D9953E;
+    }
+
+    .alb p {
+      padding: 0 14px 14px;
+      line-height: 1.7;
+      color: #aaa69d;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .alb,
+      .alb .frame img {
+        transition: none;
+      }
+    }
+
+    /* ARNABVISUALS — SMOOTH IMAGE LOADING */
+
+    .alb .frame {
+      background: #171613;
+      overflow: hidden;
+    }
+
+    .alb .frame img {
+      opacity: 0;
+      filter: blur(8px);
+      transform: scale(1.03);
+
+      transition:
+        opacity .65s ease,
+        filter .65s ease,
+        transform .65s ease;
+    }
+
+    .alb .frame img.image-loaded {
+      opacity: 1;
+      filter: blur(0);
+      transform: scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .alb .frame img {
+        transition: none;
+        filter: none;
+        transform: none;
+      }
+    }
+
+    /* ARNABVISUALS — PHOTO VIEWER LOADING INDICATOR */
+
+    .photo-loading {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: #d9953e;
+      font-size: 11px;
+      letter-spacing: 3px;
+      z-index: 1;
+      transition: opacity .3s ease;
+    }
+
+    .photo-loading.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .loading-spinner {
+      width: 38px;
+      height: 38px;
+      border: 2px solid #44413b;
+      border-top-color: #d9953e;
+      border-radius: 50%;
+      animation: photoSpin .8s linear infinite;
+    }
+
+    @keyframes photoSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loading-spinner {
+        animation: none;
+      }
+    }
+
+    /* ARNABVISUALS — PREMIUM CINEMATIC ATMOSPHERE */
+
+    html {
+      background: #0b0a09;
+    }
+
+    body {
+      background-color: #0b0a09;
+
+      background-image:
+        radial-gradient(ellipse at 8% 12%,
+          rgba(177, 125, 67, 0.17),
+          transparent 38%),
+        radial-gradient(ellipse at 92% 28%,
+          rgba(115, 91, 62, 0.14),
+          transparent 42%),
+        radial-gradient(ellipse at 48% 58%,
+          rgba(139, 103, 61, 0.10),
+          transparent 45%),
+        radial-gradient(ellipse at 15% 88%,
+          rgba(155, 112, 65, 0.13),
+          transparent 40%),
+        linear-gradient(145deg,
+          #0b0a09 0%,
+          #17130f 35%,
+          #100e0c 65%,
+          #090909 100%);
+
+      background-attachment: fixed;
+      background-size: cover;
+    }
+
+    /* Subtle cinematic texture */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+
+      opacity: 0.12;
+
+      background-image:
+        repeating-linear-gradient(0deg,
+          rgba(255, 255, 255, 0.018) 0px,
+          transparent 1px,
+          transparent 3px);
+
+      mix-blend-mode: soft-light;
+    }
+
+    /* Keep website content above the texture */
+    body>* {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ARNABVISUALS — SEAMLESS CINEMATIC HERO BLEND */
+
+    #top {
+      isolation: isolate;
+      background: transparent;
+    }
+
+    #top .bg {
+      -webkit-mask-image: linear-gradient(to bottom,
+          #000 0%,
+          #000 55%,
+          rgba(0, 0, 0, .8) 72%,
+          transparent 100%);
+
+      mask-image: linear-gradient(to bottom,
+          #000 0%,
+          #000 55%,
+          rgba(0, 0, 0, .8) 72%,
+          transparent 100%);
+    }
+
+    #top::after {
+      background:
+        linear-gradient(90deg,
+          rgba(3, 7, 9, .82) 0%,
+          rgba(3, 7, 9, .43) 48%,
+          rgba(3, 7, 9, .05) 100%),
+        linear-gradient(to bottom,
+          transparent 48%,
+          rgba(11, 10, 9, .15) 72%,
+          transparent 100%) !important;
+    }
+
+    /* ARNABVISUALS — SCROLL-RESPONSIVE AMBIENT LIGHT */
+
+    body {
+      --glow-a: 0.17;
+      --glow-b: 0.14;
+      --glow-c: 0.10;
+      --glow-d: 0.13;
+
+      background-image:
+        radial-gradient(ellipse at 8% 12%,
+          rgba(177, 125, 67, var(--glow-a)),
+          transparent 38%),
+        radial-gradient(ellipse at 92% 28%,
+          rgba(115, 91, 62, var(--glow-b)),
+          transparent 42%),
+        radial-gradient(ellipse at 48% 58%,
+          rgba(139, 103, 61, var(--glow-c)),
+          transparent 45%),
+        radial-gradient(ellipse at 15% 88%,
+          rgba(155, 112, 65, var(--glow-d)),
+          transparent 40%),
+        linear-gradient(145deg,
+          #0b0a09,
+          #17130f 35%,
+          #100e0c 65%,
+          #090909);
+
+      background-attachment: fixed;
+    }
+
+    /* ARNABVISUALS — FLOATING CINEMATIC WORDS */
+
+    .statement {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .story-floats {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .story-floats span {
+      position: absolute;
+      display: block;
+      color: rgba(217, 149, 62, .42);
+      font-family: var(--sans);
+      font-size: clamp(10px, 1.1vw, 15px);
+      letter-spacing: .35em;
+      font-weight: 400;
+      white-space: nowrap;
+      opacity: 0;
+      text-shadow: 0 0 24px rgba(217, 149, 62, .22);
+    }
+
+    .story-floats span:nth-child(1) {
+      top: 12%;
+      left: 10%;
+    }
+
+    .story-floats span:nth-child(2) {
+      top: 22%;
+      right: 10%;
+    }
+
+    .story-floats span:nth-child(3) {
+      top: 84%;
+      left: 12%;
+    }
+
+    .story-floats span:nth-child(4) {
+      top: 82%;
+      right: 12%;
+    }
+
+    .story-floats span:nth-child(5) {
+      top: 55%;
+      right: 22%;
+      left: auto;
+    }
+
+    .story-floats span:nth-child(6) {
+      top: 45%;
+      right: 5%;
+    }
+
+    .statement p {
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 760px) {
+      .story-floats span {
+        font-size: 9px;
+        letter-spacing: .2em;
+      }
+    }
+
+    /* ARNABVISUALS — GOLDEN STORY HIGHLIGHTS */
+
+    .statement .w:nth-child(2),
+    .statement .w:nth-child(4),
+    .statement .w:nth-child(9),
+    .statement .w:nth-child(12) {
+      color: #d9953e;
+      text-shadow: 0 0 25px rgba(217, 149, 62, .18);
+    }
+
+    .statement .w {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+    }
+
+    /* ARNABVISUALS — THE ART OF SEEING */
+
+    .art-transition {
+      position: relative;
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 50% 50%,
+          rgba(177, 125, 67, .10),
+          transparent 58%);
+    }
+
+    .art-line {
+      width: min(420px, 65vw);
+      height: 1px;
+      background: linear-gradient(90deg,
+          transparent,
+          #d9953e,
+          #f0d5a4,
+          #d9953e,
+          transparent);
+      transform: scaleX(0);
+      margin-bottom: 38px;
+      box-shadow: 0 0 18px rgba(217, 149, 62, .35);
+    }
+
+    .art-kicker {
+      color: #a88b66;
+      font-size: 11px;
+      letter-spacing: .35em;
+      margin: 0 0 24px;
+    }
+
+    .art-transition-title {
+      color: #eee9df;
+      font-family: var(--serif);
+      font-size: clamp(38px, 8vw, 112px);
+      font-weight: 300;
+      line-height: 1;
+      letter-spacing: -.045em;
+    }
+
+    .art-transition-title .gold {
+      color: #d9953e;
+      font-style: italic;
+      text-shadow: 0 0 30px rgba(217, 149, 62, .18);
+    }
+
+    .art-transition-title .art-word {
+      display: inline-block;
+      white-space: nowrap;
+      margin-right: .12em;
+    }
+
+    .art-transition-title .art-char {
+      display: inline-block;
+    }
+
+    .art-details {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: clamp(18px, 4vw, 55px);
+      margin-top: 35px;
+    }
+
+    .art-details span {
+      color: #8d8170;
+      font-size: 10px;
+      letter-spacing: .28em;
+    }
+
+    @media (max-width: 600px) {
+      .art-transition {
+        min-height: 60vh;
+      }
+
+      .art-kicker {
+        font-size: 9px;
+        letter-spacing: .2em;
+      }
+
+      .art-details {
+        gap: 14px;
+      }
+
+      .art-details span {
+        font-size: 8px;
+      }
+    }
+
+
+
+    /* ARNABVISUALS — SELECTED MOMENTS REVEAL */
+
+    /* ARNABVISUALS — PREMIUM SELECTED MOMENTS HEADING */
+
+    #moments h2 {
+      position: relative;
+      text-align: center;
+      color: #eee9df;
+      font-family: var(--serif);
+      font-size: clamp(38px, 6vw, 76px);
+      font-weight: 300;
+      letter-spacing: .04em;
+      line-height: 1.15;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+      text-shadow: 0 4px 25px rgba(217, 149, 62, .12);
+    }
+
+    #moments h2::first-letter {
+      color: #d9953e;
+    }
+
+    .moments-divider {
+      width: 110px;
+      height: 1px;
+      margin: 20px auto 0;
+      background: linear-gradient(90deg,
+          transparent,
+          #d9953e,
+          #f0d5a4,
+          #d9953e,
+          transparent);
+      box-shadow: 0 0 15px rgba(217, 149, 62, .3);
+      animation: goldenLine 1.5s ease forwards;
+    }
+
+
+    #moments .card {
+      will-change: transform, opacity, filter;
+    }
+
+    #moments .card:hover {
+      z-index: 2;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #moments .card {
+        will-change: auto;
+      }
+    }
+
+    .moments-divider {
+      width: 90px;
+      height: 1px;
+      margin: 18px auto 0;
+      background: linear-gradient(90deg,
+          transparent,
+          #d9953e,
+          #f0d5a4,
+          #d9953e,
+          transparent);
+      box-shadow: 0 0 15px rgba(217, 149, 62, .3);
+      transform-origin: center;
+      animation: goldenLine 1.5s ease forwards;
+    }
+
+    @keyframes goldenLine {
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    /* ARNABVISUALS — FEATURED PHOTO GOLDEN GLOW */
+
+    #feat .card {
+      transition:
+        box-shadow .5s ease,
+        border-color .5s ease,
+        transform .5s ease;
+    }
+
+    #feat .card:hover {
+      box-shadow: 0 15px 40px rgba(217, 149, 62, .18);
+      border-color: rgba(217, 149, 62, .65);
+    }
+
+    #feat .card img {
+      transition: transform .8s ease, filter .5s ease;
+    }
+
+    #feat .card:hover img {
+      transform: scale(1.06);
+      filter: brightness(.85);
+    }
+
+    /* ARNABVISUALS — CINEMATIC PHOTO FRAME */
+
+    #feat .card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(217, 149, 62, .25);
+      border-radius: 8px;
+      background: #100f0d;
+      transition:
+        transform .6s ease,
+        box-shadow .6s ease,
+        border-color .6s ease;
+    }
+
+    #feat .card:hover {
+      transform: translateY(-8px);
+      border-color: #d9953e;
+      box-shadow: 0 18px 45px rgba(217, 149, 62, .18);
+    }
+
+    #feat .card .frame {
+      overflow: hidden;
+    }
+
+    #feat .card img {
+      transition: transform 1s ease, filter .7s ease;
+    }
+
+    #feat .card:hover img {
+      transform: scale(1.08);
+      filter: brightness(.82) contrast(1.08);
+    }
+
+    /* ARNABVISUALS — CINEMATIC STICKY SELECTED MOMENTS */
+
+    #moments {
+      position: relative;
+    }
+
+    #moments h2 {
+      position: sticky;
+      top: 75px;
+      z-index: 20;
+      width: 100%;
+      padding: 18px 12px 28px;
+      margin-bottom: 15px;
+      text-align: center;
+      color: #eee9df;
+      background: linear-gradient(to bottom,
+          rgba(11, 10, 9, 0.98) 0%,
+          rgba(11, 10, 9, 0.94) 65%,
+          rgba(11, 10, 9, 0.75) 85%,
+          rgba(11, 10, 9, 0) 100%);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      text-shadow: 0 4px 25px rgba(217, 149, 62, .18);
+    }
+
+    @media (max-width: 760px) {
+      #moments h2 {
+        top: 60px;
+        padding: 14px 8px 24px;
+        font-size: clamp(30px, 8vw, 48px);
+      }
+    }
+
+
+    /* ARNABVISUALS — HEADING SCROLLS NATURALLY */
+
+    #moments h2 {
+      position: relative !important;
+      top: auto !important;
+      z-index: auto !important;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      box-shadow: none !important;
+    }
+
+    /* ARNABVISUALS — EDITORIAL SELECTED MOMENTS HEADING */
+
+    #moments h2 {
+      position: relative !important;
+      top: auto !important;
+      z-index: auto !important;
+
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(42px, 7vw, 88px);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: .055em;
+      text-transform: uppercase;
+
+      color: #eee9df;
+      margin: 0 0 30px;
+      padding: 0;
+
+      background: transparent !important;
+      backdrop-filter: none !important;
+      box-shadow: none !important;
+
+      text-shadow: 0 5px 25px rgba(217, 149, 62, .12);
+    }
+
+
+
+
+
+
+    @media (max-width: 600px) {
+      #moments h2 {
+        font-size: clamp(36px, 10vw, 52px);
+        letter-spacing: .025em;
+      }
+
+      #moments h2::before {
+        font-size: 9px;
+        letter-spacing: .25em;
+      }
+    }
+
+    /* ART SECTION LETTER ANIMATION SUPPORT */
+
+    .art-kicker-letter,
+    .art-transition-title .art-char {
+      display: inline-block;
+      will-change: transform, opacity, filter;
+    }
+
+    .art-transition-title .art-word {
+      display: inline-block;
+      white-space: nowrap;
+      margin-right: .12em;
+    }
+
+    .art-transition-title .gold {
+      color: #d9953e;
+    }
+
+    .art-transition-title {
+      overflow: visible;
+    }
+
+    .about-portrait {
+      position: relative;
+      overflow: hidden;
+      min-height: 350px;
+      background: #090909 !important;
+      background-image: none !important;
+    }
+
+    .about-portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 350px;
+      object-fit: cover;
+    }
+
+    .about-portrait img[hidden],
+    .about-portrait span[hidden] {
+      display: none;
+    }
+
+    .about-portrait span {
+      display: grid;
+      min-height: 350px;
+      place-items: center;
+      text-align: center;
+      color: var(--mut);
+      padding: 20px;
+    }
+
+    /* ARNABVISUALS — Luxury Portrait Frame */
+    .about-portrait {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(202, 164, 91, 0.75);
+      border-radius: 8px;
+      box-shadow:
+        0 0 0 5px rgba(202, 164, 91, 0.08),
+        0 15px 45px rgba(0, 0, 0, 0.55),
+        0 0 35px rgba(202, 164, 91, 0.12);
+    }
+
+    /* Inner gold frame */
+    .about-portrait::after {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(218, 185, 120, 0.65);
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Portrait image */
+    .about-portrait img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 350px;
+      object-fit: cover;
+    }
+
+    /* Luxury portrait hover effect */
+    .about-portrait {
+      transition:
+        box-shadow 0.45s ease,
+        border-color 0.45s ease,
+        transform 0.45s ease;
+    }
+
+    .about-portrait:hover {
+      border-color: rgba(232, 194, 112, 0.95);
+
+      box-shadow:
+        0 0 0 5px rgba(202, 164, 91, 0.12),
+        0 18px 50px rgba(0, 0, 0, 0.65),
+        0 0 45px rgba(218, 175, 85, 0.28);
+
+      transform: translateY(-4px);
+    }
+
+    /* Keep the effect subtle on touch devices */
+    @media (hover: none) {
+      .about-portrait:hover {
+        transform: none;
+      }
+    }
+
+    /* Respect reduced-motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      .about-portrait {
+        transition: none;
+      }
+    }
+
+    .admin-login-link {
+      display: inline-block;
+      margin-left: 12px;
+      color: #caa45b;
+      font-size: 12px;
+      text-decoration: none;
+      opacity: 0.7;
+      transition: opacity 0.3s ease;
+    }
+
+    .admin-login-link:hover {
+      opacity: 1;
+      text-decoration: underline;
+    }
+
+
+/* ===== ARNABVISUALS CINEMATIC FOOTER ===== */
+
+.cinematic-footer {
+  position: relative;
+  overflow: hidden;
+  margin-top: 80px;
+  padding: 65px 7% 22px;
+  background:
+    radial-gradient(ellipse at 15% 10%, rgba(202,164,91,.12), transparent 45%),
+    linear-gradient(135deg, #10100f, #080808 65%, #15120d);
+  border-top: 1px solid rgba(202,164,91,.35);
+  color: #e8dfcc;
+}
+
+.footer-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 50px;
+  max-width: 1250px;
+  margin: 0 auto 55px;
+}
+
+.footer-brand h2 {
+  margin: 0 0 18px;
+  color: #f3ead8;
+  font-size: clamp(28px, 4vw, 43px);
+  letter-spacing: 5px;
+  font-weight: 700;
+}
+
+.footer-brand h2 span {
+  color: #caa45b;
+}
+
+.footer-tagline {
+  color: #c8bda8;
+  font-family: Georgia, serif;
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.footer-location {
+  margin-top: 25px;
+  color: #a78b55;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.footer-social h3 {
+  color: #caa45b;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin: 8px 0 20px;
+}
+
+/* Existing social links */
+.cinematic-footer #fsoc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.cinematic-footer #fsoc a {
+  color: #d8cbb2;
+  transition: color .3s ease, transform .3s ease;
+}
+
+.cinematic-footer #fsoc a:hover {
+  color: #e8c270;
+  transform: translateY(-3px);
+}
+
+/* Bottom copyright area */
+.footer-bottom {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding-top: 22px;
+  border-top: 1px solid rgba(202,164,91,.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #8f887b;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.cinematic-footer .admin-login-link {
+  margin: 0;
+  color: #caa45b;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: color .3s ease;
+}
+
+.cinematic-footer .admin-login-link:hover {
+  color: #fff0c9;
+  text-decoration: none;
+}
+
+@media (max-width: 650px) {
+  .cinematic-footer {
+    padding: 45px 7% 20px;
+  }
+
+  .footer-main {
+    flex-direction: column;
+    gap: 30px;
+    margin-bottom: 35px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+  <nav aria-label="Main"><a href="#top">ARNABVISUALS</a>
+    <div><a href="#albums">ALBUMS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div>
+  </nav>
+
+  <header id="top">
+    <img class="bg" id="heroimg" src="./assets/arnab-hero.png" alt="Camera overlooking a cinematic mountain sunset">
+
+    <div class="hero">
+      <small>A PHOTOGRAPHY PLATFORM</small>
+
+      <h1 class="brand-title" aria-label="Arnab Visuals">
+        <span class="arnab-word">ARNAB</span>
+        <span class="visuals-wrap">
+          <span class="gold">VISUALS</span>
+          <svg class="brand-flourish" viewBox="0 0 520 54" aria-hidden="true">
+            <path d="M8 31 C85 3 142 9 190 28 M330 28 C385 10 442 5 512 31" />
+            <path d="M205 37 L239 5 L258 27 L278 12 L310 39 L205 37 Z" />
+            <path d="M239 5 L239 25 L258 27 M278 12 L278 30" />
+          </svg>
+        </span>
+      </h1>
+
+      <p class="sub">
+        PHOTOGRAPHY &nbsp; | &nbsp;
+        VISUAL STORIES &nbsp; | &nbsp;
+        TRAVEL DIARIES
+      </p>
+
+      <p class="q"><span>The world, through my lens.</span></p>
+    </div>
+
+    <div class="scroll" aria-hidden="true">
+      SCROLL<i></i>
+    </div>
+  </header>
+
+  <section class="statement" aria-label="Philosophy">
+    <div class="story-floats" aria-hidden="true">
+      <span>LIGHT</span>
+      <span>MOMENTS</span>
+      <span>JOURNEYS</span>
+      <span>MEMORIES</span>
+      <span>STORIES</span>
+      <span>EMOTIONS</span>
+    </div>
+    <p id="stmt">Capturing moments. Preserving feelings. Through my lens, the world becomes a story.</p>
+  </section>
+  <!-- ARNABVISUALS — CINEMATIC TRANSITION -->
+
+  <section class="art-transition" aria-label="The art of seeing">
+
+    <div class="art-line"></div>
+
+    <p class="art-kicker">BEYOND WHAT THE EYE CAN SEE</p>
+
+    <div class="art-transition-title">
+      THE ART OF <span>SEEING.</span>
+    </div>
+
+    <div class="art-details">
+      <span>LANDSCAPES</span>
+      <span>TRAVEL</span>
+      <span>PERSPECTIVES</span>
+    </div>
+
+  </section>
+
+  <section id="moments">
+    <h2>Selected moments</h2>
+    <div class="moments-divider"></div>
+    <div class="grid" id="feat"></div>
+  </section>
+
+  <section id="albums">
+    <h2>Albums</h2>
+    <div class="track" id="track"></div>
+  </section>
+
+  <section id="about">
+    <h2>Behind the lens</h2>
+    <div class="about">
+      <div class="ph about-portrait" id="aboutPortrait">
+        <img id="aboutPortraitImage" alt="Portrait of Arnab Mali" loading="lazy" hidden>
+        <span id="aboutPortraitFallback">
+          Your portrait will appear here.
+        </span>
+      </div>
+      <div>
+        <p class="lead">I'm Arnab Mali, a curious mind from Barasat, West Bengal, India. I enjoy exploring the world,
+          discovering beautiful places and capturing moments that deserve to be remembered.</p>
+        <p>For me, photography is more than taking pictures. It is about noticing the little details, finding beauty in
+          ordinary moments and preserving memories through images.</p>
+        <p>This website is my personal visual diary, a collection of places, people, nature and moments that inspire me.
+        </p>
+        <dl>
+          <div>
+            <dt>What I look for</dt>
+            <dd>Mountains, quiet landscapes, small details and everyday light.</dd>
+          </div>
+          <div>
+            <dt>Where I wander</dt>
+            <dd>Anywhere new. Hills and open skies pull me most.</dd>
+          </div>
+          <div>
+            <dt>Away from the camera</dt>
+            <dd>Cricket, badminton, books and yoga.</dd>
+          </div>
+          <div>
+            <dt>Day to day</dt>
+            <dd>B.Tech in Computer Science (AI &amp; ML), Adamas University.</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Say hello</h2>
+    <div class="contact">
+      <form id="form" novalidate>
+        <label>Name<input name="n" autocomplete="name" required></label>
+        <label>Email<input name="e" type="email" autocomplete="email" required></label>
+        <label>Message<textarea name="m" rows="4" required></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <div class="note" id="note" role="status"></div>
+      </form>
+      <div class="soc" id="soc"></div>
+    </div>
+  </section>
+
+
+  <footer class="cinematic-footer">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <h2>ARNAB<span>VISUALS</span></h2>
+        <p class="footer-tagline">
+          Collecting moments,<br>
+          one frame at a time.
+        </p>
+        <p class="footer-location">BASED IN WEST BENGAL, INDIA</p>
+      </div>
+
+      <div class="footer-social">
+        <h3>CONNECT WITH ME</h3>
+        <div id="fsoc"></div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; <span id="yr"></span> Arnab Mali. All rights reserved.</p>
+      <a href="./admin.html" class="admin-login-link">ADMIN LOGIN ↗</a>
+      <p class="footer-credit">MADE WITH PASSION & CREATIVITY</p>
+    </div>
+  </footer>
+
+
+  <div id="view" role="dialog" aria-modal="true" aria-label="Album">
+    <button class="back" id="back">&larr; ALBUMS</button>
+    <h2 id="vt"></h2>
+    <div class="vhead"><span id="vd"></span><span id="vm"></span></div>
+    <div class="mas" id="mas"></div>
+  </div>
+
+  <div id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button class="x" id="lx" aria-label="Close viewer">CLOSE</button>
+    <button class="pv" id="lp" aria-label="Previous photo">PREV</button>
+    <button class="nx" id="ln" aria-label="Next photo">NEXT</button>
+    <figure>
+      <div id="photoLoading" class="photo-loading">
+        <div class="loading-spinner"></div>
+        <span>LOADING PHOTO...</span>
+      </div>
+
+      <img id="li" alt="">
+      <figcaption id="lc"></figcaption>
+    </figure>
+  </div>
+  <div id="cur" aria-hidden="true">VIEW</div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    // ---- Editable content: add your real links here (left empty on purpose) ----
+    const SOCIAL = [
+      {
+        n: 'Instagram',
+        u: 'https://www.instagram.com/arnabmali1211/',
+        icon: 'fa-brands fa-instagram',
+        detail: '@arnabmali1211'
+      },
+      {
+        n: 'Email',
+        u: 'mailto:arnabmali1211@gmail.com',
+        icon: 'fa-solid fa-envelope',
+        detail: 'arnabmali1211@gmail.com'
+      },
+      {
+        n: 'Phone',
+        u: 'tel:9091705090',
+        icon: 'fa-solid fa-phone',
+        detail: '9091705090'
+      },
+      {
+        n: 'Facebook',
+        u: 'https://www.facebook.com/share/1aYHZ5KcEX/',
+        icon: 'fa-brands fa-facebook',
+        detail: 'Facebook Profile'
+      },
+      {
+        n: 'X (Twitter)',
+        u: 'https://x.com/MaliArnab',
+        icon: 'fa-brands fa-x-twitter',
+        detail: '@MaliArnab'
+      }
+    ];
+
+    // ---- Demo placeholder artwork (generated, NOT photographs) ----
+    function art(seed, h, w, ht) {
+      const R = (s => () => (s = s * 16807 % 2147483647) / 2147483647)(seed * 97 + 13);
+      let s = `<svg xmlns='http://www.w3.org/2000/svg' width='${w}' height='${ht}' viewBox='0 0 ${w} ${ht}' preserveAspectRatio='xMidYMid slice'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='hsl(${h},35%,14%)'/><stop offset='.6' stop-color='hsl(${h + 25},50%,48%)'/><stop offset='1' stop-color='hsl(${h + 35},58%,72%)'/></linearGradient></defs><rect width='${w}' height='${ht}' fill='url(#g)'/><circle cx='${R() * w}' cy='${ht * (.3 + R() * .25)}' r='${36 + R() * 46}' fill='hsl(${h + 40},80%,90%)' opacity='.85'/>`;
+      for (let i = 0; i < 4; i++) { const b = ht * (.58 + i * .12); let p = `0,${ht} `; for (let k = 0; k <= 8; k++)p += `${k * w / 8},${b - R() * ht * (.24 - i * .04)} `; s += `<polygon points='${p}${w},${ht}' fill='hsl(${h + 8 * i},22%,${24 - i * 6}%)'/>` }
+      return 'data:image/svg+xml,' + encodeURIComponent(s + '</svg>')
+    }
+
+    let A = [
+      ['nature', 'Nature & Landscapes', 'Open skies, quiet valleys and slow light.', '2026-01-12', 150, 7],
+      ['mountains', 'Mountains & Travel', 'Ridgelines, roads and places still to explore.', '2026-02-03', 215, 8],
+      ['street', 'Street Photography', 'People and pavements, caught between moments.', '2026-02-20', 20, 6],
+      ['architecture', 'Architecture', 'Lines, light and the shape of cities.', '2026-03-08', 260, 6],
+      ['portraits', 'Portraits', 'Faces, and the feelings they hold.', '2026-03-27', 340, 5],
+      ['wildlife', 'Wildlife', 'Patience, distance and a little luck.', '2026-04-15', 95, 6],
+      ['everyday', 'Everyday Moments', 'Ordinary things worth remembering.', '2026-05-02', 40, 7],
+      ['favourites', 'My Favourite Shots', 'The frames I keep returning to.', '2026-05-30', 190, 8]
+    ].map((a, ai) => ({ id: a[0], t: a[1], d: a[2], date: a[3], h: a[4], ph: Array.from({ length: a[5] }, (_, i) => { const w = [800, 1000, 800, 1100][(i + ai) % 4], ht = [1000, 800, 1100, 740][(i * 2 + ai) % 4]; return { src: art(ai * 10 + i + 1, a[4] + i * 9, w, ht), t: `Demo frame ${i + 1}`, c: a[1] } }) }));
+    const $ = s => document.querySelector(s), fmt = d => new Date(d).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
+    const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    // Hero + featured
+    let feat = [[1, 0], [0, 3], [3, 1], [5, 2], [4, 0], [7, 4]];
+    let fl = [];
+    function renderPortfolio() {
+      fl = feat.map(([a, p]) => ({ ...A[a]?.ph[p], al: A[a]?.t })).filter(f => f && f.src);
+
+      $('#feat').innerHTML = fl.map((f, i) => `<button class="card c${i + 1}" data-f="${i}" aria-label="Open ${f.t}"><div class="frame"><img src="${f.src}" srcset="${f.srcSet || ''}" sizes="(max-width: 760px) 100vw, 50vw" alt="${f.t}" loading="lazy"></div><div class="cap"><b>${f.t}</b><span>${f.al}</span></div></button>`).join('');
+
+      $('#track').innerHTML = A.filter(a => a.ph.length).map(a => `<button class="card alb" data-a="${a.id}" aria-label="Open album ${a.t}"><div class="frame"><img src="${a.ph[0].src}" alt="${a.t}" loading="lazy"></div><div class="cap"><b>${a.t}</b><span>${a.ph.length} photos</span></div><p>${a.d} Published ${fmt(a.date)}.</p></button>`).join('');
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    }
+    renderPortfolio();
+    window.__applyArnabVisualsData = function (remote) {
+      if (!Array.isArray(remote) || !remote.length) return;
+      A = remote; feat = [];
+      const featured = remote.flatMap((a, ai) => a.ph.filter(p => p.featured).map(p => ({ p, ai }))).slice(0, 6);
+      const chosen = featured.length ? featured : remote.flatMap((a, ai) => a.ph.slice(0, 1).map(p => ({ p, ai }))).slice(0, 6);
+      fl = chosen.map(x => ({ ...x.p, al: remote[x.ai].t }));
+      $('#feat').innerHTML = fl.map((f, i) => `<button class="card c${i + 1}" data-f="${i}" aria-label="Open ${f.t}"><div class="frame"><img src="${f.src}" alt="${f.t}" loading="lazy"></div><div class="cap"><b>${f.t}</b><span>${f.al}</span></div></button>`).join('');
+
+      $('#track').innerHTML = remote.map(a => `<button class="card alb" data-a="${a.id}" aria-label="Open album ${a.t}"><div class="frame"><img src="${a.cover || a.ph[0].src}" srcset="${a.coverSrcSet || a.ph[0].srcSet || ''}" sizes="(max-width: 760px) 100vw, 45vw" alt="${a.t}" loading="lazy"></div><div class="cap"><b>${a.t}</b><span>${a.ph.length} photos</span></div><p>${a.d} Published ${fmt(a.date)}.</p></button>`).join('');
+
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    };
+    const sl = SOCIAL.map(s => `
+  <a class="contact-link" href="${s.u}" target="_blank" rel="noopener noreferrer">
+    <i class="${s.icon}" aria-hidden="true"></i>
+    <span>
+      <strong>${s.n}</strong>
+      <small>${s.detail}</small>
+    </span>
+  </a>
+`).join('');
+    $('#soc').innerHTML = sl;
+
+    $('#fsoc').innerHTML = SOCIAL.map(s => `
+  <a href="${s.u}"
+     aria-label="${s.n}"
+     title="${s.n}"
+     target="_blank"
+     rel="noopener noreferrer">
+    <i class="${s.icon}" aria-hidden="true"></i>
+  </a>
+`).join('');
+    $('#yr').textContent = new Date().getFullYear();
+
+
+    // Viewer
+    let L = [], ix = 0;
+    const lb = $('#lb');
+    const li = $('#li');
+    const photoLoading = $('#photoLoading');
+    function show() {
+      const p = L[ix];
+      if (!p) return;
+
+
+      // Smoothly fade out the current photograph
+      li.style.opacity = '0';
+      li.style.transform = 'scale(.96)';
+
+      setTimeout(() => {
+        li.onload = () => {
+          photoLoading.classList.add('hidden');
+
+          // Smoothly reveal the new photograph
+          requestAnimationFrame(() => {
+            li.style.opacity = '1';
+            li.style.transform = 'scale(1)';
+          });
+        };
+
+        li.onerror = () => {
+          photoLoading.querySelector('span').textContent =
+            'PHOTO COULD NOT LOAD';
+        };
+
+        li.srcset = p.srcSet || '';
+        li.sizes = '100vw';
+        li.src = p.src;
+        li.alt = p.t || 'Portfolio photograph';
+
+        $('#lc').innerHTML = `
+            ${p.t}
+            <small>${p.c} · ${ix + 1} of ${L.length}</small>
+        `;
+
+        // Handle photographs already stored in browser cache
+        if (li.complete && li.naturalWidth > 0) {
+          li.onload();
+        }
+
+      }, RM ? 0 : 200);
+    }
+    function openLB(list, i) { L = list; ix = i; lb.classList.add('on'); document.body.classList.add('lock'); show(); $('#lx').focus() }
+    function closeLB() { lb.classList.remove('on'); if (!$('#view').classList.contains('on')) document.body.classList.remove('lock') }
+    const step = d => { ix = (ix + d + L.length) % L.length; show() };
+    $('#lx').onclick = closeLB; $('#lp').onclick = () => step(-1); $('#ln').onclick = () => step(1);
+    let tx = 0; lb.addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true }); lb.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - tx; if (Math.abs(d) > 50) step(d < 0 ? 1 : -1) });
+    lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'FIGURE') closeLB() });
+
+    // Album view
+    let cur = null;
+    function openAlbum(id) {
+      const a = A.find(x => x.id === id);
+      if (!a) return;
+
+      cur = a;
+
+      $('#vt').textContent = a.t;
+      $('#vd').textContent = a.d;
+      $('#vm').textContent =
+        `${a.ph.length} photos, published ${fmt(a.date)}`;
+
+      $('#mas').innerHTML = a.ph.map((p, i) => `
+        <button class="card" data-p="${i}"
+            aria-label="Open ${p.t}">
+            <div class="frame">
+                <img
+    src="${p.src}"
+    srcset="${p.srcSet || ''}"
+    sizes="(max-width: 760px) 100vw, 45vw"
+    alt="${p.t}"
+    loading="lazy"
+>
+            </div>
+            <div class="cap">
+                <b>${p.t}</b>
+            </div>
+        </button>
+    `).join('');
+
+      $('#view').classList.add('on');
+      $('#view').scrollTop = 0;
+
+      document.body.classList.add('lock');
+      $('#back').focus();
+
+      if (!RM && window.gsap) {
+        gsap.fromTo('#view',
+          { autoAlpha: 0 },
+          {
+            autoAlpha: 1,
+            duration: 0.45,
+            ease: 'power2.out'
+          }
+        );
+
+        gsap.from('#mas .card', {
+          y: 35,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.09,
+          ease: 'power3.out',
+          delay: 0.12
+        });
+      }
+    }
+    function closeAlbum() {
+
+      const finishClosing = () => {
+        $('#view').classList.remove('on');
+        document.body.classList.remove('lock');
+        cur = null;
+
+        if (location.hash.startsWith('#album-')) {
+          history.replaceState(null, '', '#albums');
+        }
+      };
+
+      if (!RM && window.gsap) {
+        gsap.to('#view', {
+          autoAlpha: 0,
+          duration: 0.3,
+          ease: 'power2.in',
+          onComplete: finishClosing
+        });
+      } else {
+        finishClosing();
+      }
+    }
+    $('#back').onclick = closeAlbum;
+
+    document.addEventListener('click', e => {
+      const b = e.target.closest('[data-a],[data-f],[data-p]');
+      if (!b) return;
+
+      if (b.dataset.a) {
+        e.preventDefault();
+
+        const albumId = b.dataset.a;
+
+        if (location.hash !== '#album-' + albumId) {
+          history.pushState(null, '', '#album-' + albumId);
+        }
+
+        openAlbum(albumId);
+      }
+      else if (b.dataset.f) {
+        openLB(fl, Number(b.dataset.f));
+      }
+      else if (b.dataset.p && cur) {
+        openLB(cur.ph.map(p => ({ ...p })), Number(b.dataset.p));
+      }
+    });
+
+    function route() { const m = location.hash.match(/^#album-(.+)$/); if (m) openAlbum(m[1]); else if ($('#view').classList.contains('on')) { $('#view').classList.remove('on'); document.body.classList.remove('lock') } }
+    addEventListener('hashchange', route);
+    document.addEventListener('keydown', e => { if (lb.classList.contains('on')) { if (e.key === 'Escape') closeLB(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1) } else if (e.key === 'Escape' && cur) closeAlbum() });
+
+    // Motion
+    if (!RM && window.gsap) {
+      gsap.registerPlugin(ScrollTrigger);
+      // ARNABVISUALS — SELECTED MOMENTS HEADING REVEAL
+
+      gsap.fromTo('#moments h2',
+        {
+          opacity: 0,
+          y: 35,
+          letterSpacing: '0.02em',
+          filter: 'blur(8px)'
+        },
+        {
+          opacity: 1,
+          y: 0,
+          letterSpacing: '0.12em',
+          filter: 'blur(0px)',
+          duration: 1.3,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '#moments',
+            start: 'top 85%',
+            toggleActions: 'play none none reverse'
+          }
+        }
+      );
+      // ARNABVISUALS — SELECTED MOMENTS CINEMATIC REVEAL
+
+      function animateFeaturedGallery() {
+        const cards = document.querySelectorAll(
+          '#feat .card:not([data-reveal-ready])'
+        );
+
+        if (!cards.length) return;
+
+        cards.forEach(card => {
+          card.dataset.revealReady = 'true';
+        });
+
+        gsap.fromTo(cards,
+          {
+            autoAlpha: 0,
+            y: 55,
+            scale: 0.96,
+            filter: 'blur(8px)'
+          },
+          {
+            autoAlpha: 1,
+            y: 0,
+            scale: 1,
+            filter: 'blur(0px)',
+            stagger: 0.16,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: '#moments',
+              start: 'top 78%',
+              end: 'center 45%',
+              scrub: 1
+            }
+          }
+        );
+
+        ScrollTrigger.refresh();
+      }
+
+      // Run when the gallery is already populated
+      animateFeaturedGallery();
+
+      // Also detect photographs loaded later from Supabase
+      const featuredGallery = document.getElementById('feat');
+
+      if (featuredGallery) {
+        const galleryObserver = new MutationObserver(() => {
+          animateFeaturedGallery();
+        });
+
+        galleryObserver.observe(featuredGallery, {
+          childList: true,
+          subtree: true
+        });
+      }
+
+      /* ARNABVISUALS — INDIVIDUAL LETTERS FLY INTO PLACE */
+
+      /* ARNABVISUALS — CINEMATIC ART SECTION FLY-IN */
+
+      if (window.gsap && window.ScrollTrigger) {
+
+        gsap.registerPlugin(ScrollTrigger);
+
+        const artSection = document.querySelector('.art-transition');
+        const kicker = artSection?.querySelector('.art-kicker');
+        const title = artSection?.querySelector('.art-transition-title');
+        const details = artSection?.querySelectorAll('.art-details span');
+        const line = artSection?.querySelector('.art-line');
+
+        if (artSection && kicker && title && details.length && line) {
+
+          // Split text into individual letters
+          function splitLetters(element, className) {
+            const originalText = element.textContent.trim();
+
+            element.innerHTML = [...originalText].map(char =>
+              `<span class="${className}">${char === ' ' ? '&nbsp;' : char
+              }</span>`
+            ).join('');
+
+            return [...element.querySelectorAll('.' + className)];
+          }
+
+          const kickerLetters = splitLetters(kicker, 'art-kicker-letter');
+
+          // Prepare title words while preserving the gold word
+          title.innerHTML = `
+            <span class="art-word">THE</span>
+            <span class="art-word">ART</span>
+            <span class="art-word">OF</span>
+            <span class="art-word gold">SEEING.</span>
+        `;
+
+          const titleLetters = [];
+
+          title.querySelectorAll('.art-word').forEach(word => {
+            titleLetters.push(
+              ...splitLetters(word, 'art-char')
+            );
+          });
+
+          // Set initial states
+          gsap.set(line, { scaleX: 0 });
+          gsap.set(kickerLetters, { autoAlpha: 0 });
+          gsap.set(titleLetters, { autoAlpha: 0 });
+          gsap.set(details, { autoAlpha: 0 });
+
+          // One timeline controlled by scrolling
+          const artTimeline = gsap.timeline({
+            scrollTrigger: {
+              trigger: artSection,
+              start: 'top 85%',
+              end: 'bottom 15%',
+              toggleActions: "play none none reverse",
+              invalidateOnRefresh: true
+            }
+          });
+
+          // Golden line expands
+          artTimeline.to(line, {
+            scaleX: 1,
+            duration: 1
+          }, 0);
+
+          // Kicker letters arrive from alternating sides
+          artTimeline.fromTo(kickerLetters,
+            {
+              x: i => i % 2 ? 100 : -100,
+              y: 25,
+              rotation: i => i % 2 ? 8 : -8,
+              filter: 'blur(8px)'
+            },
+            {
+              autoAlpha: 1,
+              x: 0,
+              y: 0,
+              rotation: 0,
+              filter: 'blur(0px)',
+              stagger: 0.025,
+              duration: 2,
+              ease: 'power3.out'
+            },
+            0.3
+          );
+
+          // Main title letters fly in from different directions
+          artTimeline.fromTo(titleLetters,
+            {
+              x: i => i % 2 ? 220 : -220,
+              y: i => i % 3 ? 120 : -120,
+              rotation: i => i % 2 ? 18 : -18,
+              scale: 0.65,
+              filter: 'blur(12px)'
+            },
+            {
+              autoAlpha: 1,
+              x: 0,
+              y: 0,
+              rotation: 0,
+              scale: 1,
+              filter: 'blur(0px)',
+              stagger: 0.035,
+              duration: 3,
+              ease: 'power3.out'
+            },
+            1
+          );
+
+          // Supporting words arrive from left, centre and right
+          artTimeline.fromTo(details,
+            {
+              x: i => [-160, 0, 160][i],
+              y: 55,
+              scale: 0.8,
+              filter: 'blur(8px)'
+            },
+            {
+              autoAlpha: 1,
+              x: 0,
+              y: 0,
+              scale: 1,
+              filter: 'blur(0px)',
+              stagger: 0.2,
+              duration: 2,
+              ease: 'power3.out'
+            },
+            3
+          );
+
+        }
+      }
+
+
+      // FLOATING WORDS — SCROLL ANIMATION
+
+      gsap.fromTo('.story-floats span',
+        {
+          opacity: 0,
+          y: 35,
+          scale: 0.8
+        },
+        {
+          opacity: 0.65,
+          y: -25,
+          scale: 1.05,
+          stagger: 0.12,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.statement',
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1
+          }
+        }
+      );
+      // SCROLL-RESPONSIVE CINEMATIC LIGHTING
+
+      gsap.to(document.body, {
+        "--glow-a": 0.25,
+        "--glow-b": 0.19,
+        "--glow-c": 0.16,
+        "--glow-d": 0.22,
+
+        ease: "none",
+
+        scrollTrigger: {
+          trigger: document.documentElement,
+          start: "top top",
+          end: "bottom bottom",
+          scrub: 1.5
+        }
+      });
+
+      gsap.from(['.hero small', '.hero .sub', '.hero .q', 'nav'], { opacity: 0, y: 16, duration: 1.1, stagger: .12, delay: .9, ease: 'power2.out' });
+      gsap.fromTo('#heroimg', { scale: 1.18 }, { scale: 1, duration: 2.4, ease: 'power2.out' });
+      // CINEMATIC HERO ZOOM-OUT ON SCROLL
+
+      // ARNABVISUALS — CINEMATIC HERO ZOOM-IN ON SCROLL
+
+      gsap.fromTo('#heroimg',
+        {
+          scale: 1,
+          yPercent: 0
+        },
+        {
+          scale: 1.22,
+          yPercent: 5,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#top',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1.5
+          }
+        }
+      );
+      // Pinned statement: words light up as you scroll
+      const st = $('#stmt'); st.innerHTML = st.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
+      // CINEMATIC WORD-BY-WORD REVEAL
+
+      gsap.fromTo('.statement .w',
+        {
+          opacity: 0.18,
+          y: 35,
+          filter: 'blur(6px)'
+        },
+        {
+          opacity: 1,
+          y: 0,
+          filter: 'blur(0px)',
+          stagger: 0.5,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '.statement',
+            start: 'top top',
+            end: '+=130%',
+            pin: true,
+            scrub: 0.6
+          }
+        }
+      );
+      // Mask reveals + inner parallax
+      gsap.utils.toArray('#feat .card').forEach(c => {
+        const f = c.querySelector('.frame'), im = f.querySelector('img');
+        gsap.fromTo(f, { clipPath: 'inset(100% 0 0 0)' }, { clipPath: 'inset(0% 0 0 0)', duration: 1.3, ease: 'power4.inOut', scrollTrigger: { trigger: c, start: 'top 85%' } });
+        gsap.fromTo(im, { yPercent: -8, scale: 1.25 }, { yPercent: 8, scale: 1.1, ease: 'none', scrollTrigger: { trigger: c, start: 'top bottom', end: 'bottom top', scrub: true } })
+      });
+      // Animate the other section headings without overriding the sticky gallery heading.
+      const otherSectionHeadings = gsap.utils.toArray('h2').filter(
+        heading => !heading.closest('#moments')
+      );
+
+      gsap.from(otherSectionHeadings, {
+        yPercent: 40,
+        opacity: 0,
+        duration: 1,
+        ease: 'power3.out',
+        scrollTrigger: {
+          trigger: '#about',
+          start: 'top 75%'
+        }
+      });
+      // Pinned horizontal album gallery on wide screens
+      ScrollTrigger.matchMedia({
+        '(min-width:761px)': () => {
+          const t = $('#track');
+          gsap.to(t, { x: () => -(t.scrollWidth - innerWidth), ease: 'none', scrollTrigger: { trigger: '#albums', start: 'top top', end: () => '+=' + (t.scrollWidth - innerWidth), pin: true, scrub: .7, invalidateOnRefresh: true } })
+        }
+      });
+      gsap.from('.about>div>*', { y: 40, opacity: 0, duration: 1, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: '.about', start: 'top 70%' } });
+      // Cursor
+      if (matchMedia('(pointer:fine)').matches) {
+        const c = $('#cur'), mx = gsap.quickTo(c, 'x', { duration: .4 }), my = gsap.quickTo(c, 'y', { duration: .4 });
+        addEventListener('mousemove', e => { mx(e.clientX); my(e.clientY) });
+        document.addEventListener('mouseover', e => { const on = !!e.target.closest('.card'); gsap.to(c, { scale: on ? 1 : 0, opacity: on ? .92 : 0, duration: .35 }) })
+      }
+    } else { document.querySelector('#albums').style.overflow = 'visible'; $('#track').style.cssText = 'width:auto;flex-wrap:wrap' }
+    if (matchMedia('(max-width:760px)').matches) { $('#albums').style.overflow = 'visible'; $('#track').style.cssText = 'width:auto;flex-direction:column' }
+    route();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+  <script src="./js/public-app.js"></script>
+  <script src="./js/contact.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      function activateImageLoading() {
+        document.querySelectorAll('.alb .frame img').forEach(img => {
+          if (img.complete && img.naturalWidth > 0) {
+            img.classList.add('image-loaded');
+            return;
+          }
+
+          img.addEventListener('load', () => {
+            img.classList.add('image-loaded');
+          }, { once: true });
+
+          img.addEventListener('error', () => {
+            img.style.opacity = '1';
+            img.style.filter = 'none';
+          }, { once: true });
+        });
+      }
+
+      activateImageLoading();
+
+      const gallery = document.querySelector('#track');
+
+      if (gallery) {
+        const observer = new MutationObserver(activateImageLoading);
+        observer.observe(gallery, {
+          childList: true,
+          subtree: true
+        });
+      }
+    });
+  </script>
+</body>
+
+</html>

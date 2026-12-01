@@ -1,0 +1,2295 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="robots" content="noindex,nofollow">
+    <title>ARNABVISUALS — Studio</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,0,300&family=Manrope:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --bg: #0b0b0b;
+            --panel: #171716;
+            --ink: #ece9e2;
+            --mut: #99968f;
+            --line: #343330;
+            --serif: 'Newsreader', Georgia, serif;
+            --sans: 'Manrope', sans-serif
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font: 14px/1.6 var(--sans)
+        }
+
+        a {
+            color: inherit
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+            color: inherit
+        }
+
+        button {
+            cursor: pointer;
+            background: transparent;
+            border: 1px solid var(--line);
+            padding: 11px 16px;
+            border-radius: 3px
+        }
+
+        button.primary {
+            background: var(--ink);
+            color: var(--bg);
+            border-color: var(--ink)
+        }
+
+        button.danger {
+            border-color: #80514b;
+            color: #e7aaa0
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 12px;
+            background: #10100f;
+            border: 1px solid var(--line);
+            border-radius: 3px
+        }
+
+        label {
+            display: grid;
+            gap: 7px;
+            color: var(--mut);
+            font-size: 12px;
+            letter-spacing: .04em
+        }
+
+
+        .wrap {
+            width: min(1500px, calc(100% - 64px));
+            max-width: none;
+            margin: 0 auto;
+            padding: 32px 0 90px;
+        }
+
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--line);
+            padding: 18px 0 24px;
+            margin-bottom: 36px
+        }
+
+        header b {
+            font: 300 32px var(--serif);
+            letter-spacing: .02em
+        }
+
+        header a {
+            text-decoration: none;
+            color: var(--mut)
+        }
+
+        h1,
+        h2 {
+            font: 300 42px/.98 var(--serif);
+            margin: 0 0 24px
+        }
+
+        h2 {
+            font-size: 30px
+        }
+
+        .muted,
+        .hint {
+            color: var(--mut)
+        }
+
+        .panel {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            padding: 24px;
+            margin: 22px 0
+        }
+
+        .formgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px
+        }
+
+        .full {
+            grid-column: 1/-1
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center
+        }
+
+        .hidden {
+            display: none !important
+        }
+
+        .status {
+            min-height: 24px;
+            color: var(--mut);
+            margin: 12px 0
+        }
+
+        .album {
+            border-top: 1px solid var(--line);
+            padding: 22px 0
+        }
+
+        .albumhead {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            align-items: start
+        }
+
+        .albumhead h3 {
+            font: 300 26px var(--serif);
+            margin: 0
+        }
+
+        .photos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+            gap: 14px;
+            margin-top: 18px
+        }
+
+        .photo {
+            background: #10100f;
+            border: 1px solid var(--line);
+            padding: 10px
+        }
+
+        .photo img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            background: #222
+        }
+
+        .photo input[type=text] {
+            margin: 8px 0
+        }
+
+        .photo .meta {
+            font-size: 11px;
+            color: var(--mut);
+            margin: 5px 0 10px
+        }
+
+        .photo .actions {
+            justify-content: space-between
+        }
+
+        .photo .actions label {
+            display: flex;
+            align-items: center;
+            gap: 7px
+        }
+
+        .photo .actions input {
+            width: auto
+        }
+
+        .small {
+            font-size: 12px
+        }
+
+        .empty {
+            border: 1px dashed var(--line);
+            padding: 24px;
+            color: var(--mut)
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 24px 0
+        }
+
+        .stat {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            padding: 18px
+        }
+
+        .stat small {
+            display: block;
+            color: var(--mut);
+            font-size: 10px;
+            letter-spacing: .12em;
+            text-transform: uppercase
+        }
+
+        .stat strong {
+            display: block;
+            font: 300 34px/1.2 var(--serif);
+            margin-top: 8px
+        }
+
+        .toolbar {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 18px 0
+        }
+
+        .toolbar input {
+            max-width: 360px
+        }
+
+        .toolbar select {
+            width: auto;
+            min-width: 170px
+        }
+
+        .album {
+            padding: 24px 0
+        }
+
+        .albumhead .muted {
+            margin-top: 5px
+        }
+
+        .albumhead .actions button {
+            font-size: 11px;
+            padding: 9px 11px
+        }
+
+        .photo {
+            min-width: 0
+        }
+
+        .photo img {
+            height: 160px;
+            object-fit: cover
+        }
+
+        .photo .actions {
+            gap: 8px
+        }
+
+        .photo .actions label {
+            font-size: 10px;
+            letter-spacing: 0
+        }
+
+        .photo .actions button {
+            font-size: 11px;
+            padding: 8px 10px
+        }
+
+        .status.error {
+            color: #e7aaa0
+        }
+
+        .status.success {
+            color: #a8c9ad
+        }
+
+        .topnote {
+            font-size: 11px;
+            color: var(--mut);
+            margin-top: 6px
+        }
+
+        @media(max-width:850px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        @media(max-width:650px) {
+            .formgrid {
+                grid-template-columns: 1fr
+            }
+
+            .full {
+                grid-column: auto
+            }
+
+            .albumhead {
+                display: block
+            }
+
+            .albumhead .actions {
+                margin-top: 12px
+            }
+
+            h1 {
+                font-size: 36px
+            }
+        }
+
+        .drag-handle {
+            padding: 7px;
+            margin-bottom: 8px;
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 1px;
+            color: #99968f;
+            border: 1px dashed #343330;
+            cursor: grab;
+            user-select: none;
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+        }
+
+        .photo.dragging {
+            opacity: 0.4;
+            border: 1px dashed #ece9e2;
+        }
+
+
+        /* ==================================
+   ARNABVISUALS STUDIO DESIGN UPGRADE
+================================== */
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        button {
+            transition: background .25s ease, border-color .25s ease,
+                color .25s ease, transform .25s ease;
+        }
+
+        button:hover {
+            border-color: #aaa69d;
+        }
+
+        button.primary:hover {
+            background: #d5d1c8;
+        }
+
+        button.danger:hover {
+            background: rgba(128, 81, 75, .16);
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: 1px solid #aaa69d;
+            border-color: #aaa69d;
+        }
+
+        .panel {
+            border-radius: 5px;
+            box-shadow: 0 12px 35px rgba(0, 0, 0, .16);
+        }
+
+        .stat {
+            border-radius: 5px;
+            transition: transform .25s ease, border-color .25s ease;
+        }
+
+        .stat:hover {
+            transform: translateY(-3px);
+            border-color: #625f58;
+        }
+
+        .stat strong {
+            letter-spacing: -.03em;
+        }
+
+        .album {
+            border-top-color: #45423c;
+        }
+
+        .photo {
+            border-radius: 5px;
+            transition: border-color .25s ease, transform .25s ease;
+        }
+
+        .photo:hover {
+            border-color: #625f58;
+        }
+
+        .photo img {
+            border-radius: 3px;
+        }
+
+        .drag-handle {
+            border-radius: 3px;
+            transition: background .2s ease, color .2s ease;
+        }
+
+        .drag-handle:hover {
+            background: #22211f;
+            color: #ece9e2;
+        }
+
+        .cover-picker {
+            max-width: 420px;
+        }
+
+        .cover-picker select {
+            margin-top: 5px;
+            cursor: pointer;
+        }
+
+        button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+        /* ==================================
+   MOBILE RESPONSIVE IMPROVEMENTS
+================================== */
+
+        @media (max-width: 760px) {
+            .wrap {
+                padding: 18px 15px 55px;
+            }
+
+            header {
+                gap: 12px;
+                margin-bottom: 25px;
+            }
+
+            header b {
+                font-size: 25px;
+            }
+
+            h1 {
+                font-size: 36px;
+            }
+
+            h2 {
+                font-size: 27px;
+            }
+
+            .panel {
+                padding: 17px;
+                margin: 16px 0;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 9px;
+            }
+
+            .stat {
+                padding: 14px;
+            }
+
+            .stat strong {
+                font-size: 29px;
+            }
+
+            .formgrid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .albumhead {
+                display: block;
+            }
+
+            .albumhead .actions {
+                margin-top: 14px;
+            }
+
+            .albumhead .actions button {
+                flex: 1 1 auto;
+            }
+
+            .toolbar {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .toolbar input,
+            .toolbar select {
+                width: 100%;
+                max-width: none;
+            }
+
+            .photos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .photo {
+                padding: 8px;
+            }
+
+            .photo img {
+                height: 125px;
+            }
+
+            .photo .actions {
+                flex-wrap: wrap;
+            }
+
+            .photo .actions button {
+                flex: 1 1 auto;
+            }
+
+            .cover-picker {
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 420px) {
+            header b {
+                font-size: 21px;
+            }
+
+            header a {
+                font-size: 11px;
+            }
+
+            .photos {
+                grid-template-columns: 1fr;
+            }
+
+            .photo img {
+                height: 190px;
+            }
+
+            .stats {
+                gap: 8px;
+            }
+
+            .stat small {
+                font-size: 9px;
+            }
+
+            .actions button {
+                padding: 9px 11px;
+            }
+        }
+
+
+        /* =========================================
+   ARNABVISUALS — RESPONSIVE ADMIN LAYOUT
+========================================= */
+
+        /* Fluid desktop and laptop layout */
+        html {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        body {
+            width: 100%;
+            overflow-x: hidden;
+        }
+
+        .wrap {
+            width: min(1440px, calc(100% - 48px));
+            max-width: 1440px;
+            margin-inline: auto;
+            padding: 28px 0 80px;
+        }
+
+        /* Flexible statistics */
+        .stats {
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        }
+
+        /* Responsive photo gallery */
+        .photos {
+            grid-template-columns: repeat(auto-fill,
+                    minmax(210px, 1fr));
+            gap: 16px;
+        }
+
+        /* Better form sizing */
+        .formgrid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .formgrid>* {
+            min-width: 0;
+        }
+
+        /* Medium screens and tablets */
+        @media (max-width: 900px) {
+            .wrap {
+                width: calc(100% - 36px);
+            }
+
+            .photos {
+                grid-template-columns: repeat(auto-fill,
+                        minmax(180px, 1fr));
+            }
+        }
+
+        /* Mobile phones */
+        @media (max-width: 600px) {
+            .wrap {
+                width: calc(100% - 28px);
+                padding: 16px 0 50px;
+            }
+
+            header {
+                flex-wrap: wrap;
+                gap: 12px;
+                padding: 14px 0 18px;
+                margin-bottom: 24px;
+            }
+
+            header b {
+                font-size: 22px;
+            }
+
+            header a {
+                font-size: 12px;
+            }
+
+            h1 {
+                font-size: 34px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+
+            .panel {
+                padding: 16px;
+                margin: 16px 0;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 9px;
+            }
+
+            .stat {
+                min-width: 0;
+                padding: 13px;
+            }
+
+            .stat strong {
+                font-size: 27px;
+                overflow-wrap: anywhere;
+            }
+
+            .formgrid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 14px;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .toolbar {
+                display: grid;
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .toolbar input,
+            .toolbar select {
+                width: 100%;
+                max-width: none;
+            }
+
+            .photos {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .photo {
+                min-width: 0;
+                padding: 8px;
+            }
+
+            .photo img {
+                height: 130px;
+            }
+
+            .photo .actions {
+                flex-wrap: wrap;
+            }
+
+            .photo .actions button {
+                flex: 1 1 100%;
+            }
+
+            .albumhead {
+                display: block;
+            }
+
+            .albumhead .actions {
+                margin-top: 12px;
+            }
+
+            .actions button {
+                max-width: 100%;
+            }
+
+            input,
+            textarea,
+            select {
+                min-width: 0;
+                max-width: 100%;
+            }
+        }
+
+        /* Very small phones */
+        @media (max-width: 380px) {
+            .photos {
+                grid-template-columns: 1fr;
+            }
+
+            .photo img {
+                height: 190px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            header b {
+                font-size: 19px;
+            }
+        }
+
+        /* ADMIN SIDEBAR */
+        #studio {
+            position: relative;
+        }
+
+        .admin-sidebar {
+            float: left;
+            position: sticky;
+            top: 20px;
+            width: 220px;
+            padding: 20px 14px;
+            background: #171716;
+            border: 1px solid #343330;
+            border-radius: 10px;
+        }
+
+        .admin-sidebar h3 {
+            color: #caa45b;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin: 0 0 18px;
+        }
+
+        .admin-sidebar a {
+            display: block;
+            padding: 11px 12px;
+            margin: 4px 0;
+            color: #bcb8ae;
+            text-decoration: none;
+            font-size: 13px;
+            border-radius: 6px;
+            transition: 0.25s ease;
+        }
+
+        .admin-sidebar a:hover {
+            color: #e8c270;
+            background: #25231f;
+        }
+
+        .admin-sidebar~* {
+            margin-left: 250px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 700px) {
+            .admin-sidebar {
+                float: none;
+                position: relative;
+                top: auto;
+                width: auto;
+                margin-bottom: 22px;
+            }
+
+            .admin-sidebar~* {
+                margin-left: 0;
+            }
+
+            .admin-sidebar a {
+                display: inline-block;
+                margin: 3px;
+            }
+        }
+
+        /* ACTIVE SIDEBAR LINK */
+        .admin-sidebar a.active {
+            color: #e8c270;
+            background: rgba(202, 164, 91, 0.13);
+            border-left: 3px solid #caa45b;
+            padding-left: 9px;
+            font-weight: 700;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 25px;
+        }
+
+        /* MOBILE SIDEBAR TOGGLE */
+        .sidebar-toggle {
+            display: none;
+            background: #25231f;
+            color: #e8c270;
+            border: 1px solid #caa45b;
+            padding: 9px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .sidebar-toggle {
+                display: inline-block;
+                margin-bottom: 12px;
+            }
+
+            .admin-sidebar:not(.open) a {
+                display: none;
+            }
+
+            .admin-sidebar.open a {
+                display: inline-block;
+            }
+        }
+
+        /* PREMIUM WELCOME BANNER */
+        .welcome-banner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+            padding: 35px;
+            margin-bottom: 25px;
+            min-height: 190px;
+            background:
+                radial-gradient(circle at 90% 20%, rgba(202, 164, 91, .16), transparent 35%),
+                linear-gradient(120deg, #171716, #10100f);
+            border: 1px solid rgba(202, 164, 91, .35);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-label {
+            color: #caa45b;
+            font-size: 11px;
+            letter-spacing: 3px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .welcome-banner h1 {
+            color: #ece9e2;
+            font-family: 'Newsreader', serif;
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 500;
+            margin: 0 0 12px;
+        }
+
+        .welcome-description {
+            color: #99968f;
+            font-size: 14px;
+            line-height: 1.7;
+            max-width: 520px;
+            margin: 0;
+        }
+
+        .welcome-icon {
+            color: #caa45b;
+            font-size: 75px;
+            opacity: .8;
+            padding: 10px 25px;
+            text-shadow: 0 0 35px rgba(202, 164, 91, .35);
+        }
+
+        @media (max-width: 600px) {
+            .welcome-banner {
+                padding: 24px 20px;
+                min-height: 160px;
+            }
+
+            .welcome-icon {
+                font-size: 42px;
+                padding: 0;
+            }
+        }
+
+        /* PREMIUM STATISTIC CARDS */
+        .stat {
+            position: relative;
+            background: linear-gradient(145deg, #1c1b19, #121211);
+            border: 1px solid rgba(202, 164, 91, .20);
+            border-radius: 10px;
+            padding: 22px;
+            overflow: hidden;
+            transition: transform .3s ease, border-color .3s ease,
+                box-shadow .3s ease;
+        }
+
+        .stat::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 100%;
+            background: #caa45b;
+            opacity: .7;
+        }
+
+        .stat:hover {
+            transform: translateY(-4px);
+            border-color: rgba(202, 164, 91, .65);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, .3);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .stat {
+                transition: none;
+            }
+
+            .stat:hover {
+                transform: none;
+            }
+        }
+
+        /* PREMIUM ALBUM CARDS */
+        .album {
+            border: 1px solid rgba(202, 164, 91, .22);
+            border-radius: 10px;
+            overflow: hidden;
+            background: linear-gradient(145deg, #191816, #111110);
+            transition: transform .3s ease, border-color .3s ease,
+                box-shadow .3s ease;
+        }
+
+        .album:hover {
+            transform: translateY(-5px);
+            border-color: rgba(202, 164, 91, .7);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .4);
+        }
+
+        .album img {
+            transition: transform .5s ease;
+        }
+
+        .album:hover img {
+            transform: scale(1.04);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .album,
+            .album img {
+                transition: none;
+            }
+
+            .album:hover,
+            .album:hover img {
+                transform: none;
+            }
+        }
+
+        /* PREMIUM BUTTON DESIGN */
+        button {
+            border-radius: 6px;
+            transition: background .25s ease, color .25s ease,
+                border-color .25s ease, transform .25s ease;
+        }
+
+        button.primary {
+            background: #caa45b;
+            color: #111;
+            border: 1px solid #caa45b;
+            font-weight: 700;
+        }
+
+        button.primary:hover {
+            background: #e2c17d;
+            border-color: #e2c17d;
+            transform: translateY(-2px);
+        }
+
+        button:not(.primary):hover {
+            border-color: #caa45b;
+            color: #e8c270;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            button {
+                transition: none;
+            }
+
+            button:hover {
+                transform: none;
+            }
+        }
+
+        /* PHOTO DRAG AND DROP AREA */
+        .upload-dropzone {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 210px;
+            padding: 25px;
+            text-align: center;
+            background: #111110;
+            border: 1px dashed rgba(202, 164, 91, .55);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: .3s ease;
+        }
+
+        .upload-dropzone:hover,
+        .upload-dropzone.drag-over {
+            background: rgba(202, 164, 91, .08);
+            border-color: #e8c270;
+            box-shadow: 0 0 25px rgba(202, 164, 91, .12);
+        }
+
+        .upload-dropzone .upload-icon {
+            font-size: 38px;
+            color: #caa45b;
+        }
+
+        .upload-dropzone strong {
+            color: #ece9e2;
+            font-size: 16px;
+        }
+
+        .upload-dropzone span:not(.upload-icon) {
+            color: #caa45b;
+            font-size: 13px;
+        }
+
+        .upload-dropzone small {
+            color: #99968f;
+            font-size: 11px;
+        }
+
+        .upload-dropzone input[type="file"] {
+            display: none;
+        }
+
+        #photoFileInfo {
+            margin-top: 12px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        /* PHOTO PREVIEW GRID */
+        .photo-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .photo-preview-item {
+            position: relative;
+            overflow: hidden;
+            background: #171716;
+            border: 1px solid rgba(202, 164, 91, .3);
+            border-radius: 9px;
+        }
+
+        .photo-preview-item img {
+            display: block;
+            width: 100%;
+            height: 115px;
+            object-fit: cover;
+        }
+
+        .photo-preview-item .preview-name {
+            padding: 8px;
+            color: #c9c4b9;
+            font-size: 11px;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 500px) {
+            .photo-preview-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* PHOTO PREVIEW REMOVE BUTTON */
+        .preview-remove {
+            display: block;
+            width: calc(100% - 16px);
+            margin: 0 8px 8px;
+            padding: 7px;
+            background: rgba(170, 55, 55, .12);
+            color: #e58b82;
+            border: 1px solid rgba(220, 90, 90, .3);
+            border-radius: 5px;
+            font-size: 11px;
+            cursor: pointer;
+        }
+
+        .preview-remove:hover {
+            background: rgba(170, 55, 55, .25);
+            border-color: #d66b62;
+            color: #fff;
+        }
+
+        /* UPLOAD PROGRESS INDICATOR */
+        #uploadProgressBox {
+            margin-top: 18px;
+            padding: 16px;
+            background: #111110;
+            border: 1px solid rgba(202, 164, 91, .25);
+            border-radius: 9px;
+        }
+
+        .upload-progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: #c9c4b9;
+            font-size: 13px;
+        }
+
+        #uploadProgressPercent {
+            color: #e8c270;
+        }
+
+        .upload-progress-track {
+            width: 100%;
+            height: 8px;
+            overflow: hidden;
+            background: #343330;
+            border-radius: 20px;
+        }
+
+        #uploadProgressBar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #a98745, #e8c270);
+            border-radius: inherit;
+            transition: width .3s ease;
+        }
+
+        .bulk-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+            padding: 12px 15px;
+            background: rgba(202, 164, 91, 0.07);
+            border: 1px solid rgba(202, 164, 91, 0.25);
+            border-radius: 10px;
+        }
+
+        .bulk-toolbar label,
+        .bulk-photo-select {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #d8c9a5;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .bulk-photo-select {
+            margin-bottom: 10px;
+        }
+
+        .bulk-toolbar input[type="checkbox"],
+        .bulk-photo-select input[type="checkbox"] {
+            accent-color: #caa45b;
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+        }
+
+        .bulk-delete-photos {
+            background: #713b35;
+            color: #fff;
+            border: 1px solid #a45b50;
+        }
+
+        .bulk-delete-photos:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+
+        /* =====================================
+   ARNABVISUALS CINEMATIC LOGIN PAGE
+===================================== */
+
+        #loginPanel.login-screen {
+            min-height: 78vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 55px 20px;
+            margin: 0;
+            background:
+                radial-gradient(ellipse at 50% 40%,
+                    rgba(202, 164, 91, .12), transparent 55%);
+            border: none;
+            box-shadow: none;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 460px;
+            padding: 45px 40px 28px;
+            background: linear-gradient(145deg, #1b1a17, #10100f);
+            border: 1px solid rgba(202, 164, 91, .35);
+            border-radius: 14px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, .55);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #caa45b, transparent);
+        }
+
+        .login-brand {
+            text-align: center;
+        }
+
+        .login-star {
+            display: block;
+            color: #caa45b;
+            font-size: 30px;
+            margin-bottom: 12px;
+            text-shadow: 0 0 25px rgba(202, 164, 91, .5);
+        }
+
+        .login-brand h1 {
+            margin: 0;
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 34px;
+            letter-spacing: 4px;
+            color: #f0e9da;
+        }
+
+        .login-brand h1 span {
+            color: #caa45b;
+        }
+
+        .login-brand p {
+            color: #a18b61;
+            font-size: 9px;
+            letter-spacing: 4px;
+            margin-top: 10px;
+        }
+
+        .login-divider {
+            height: 1px;
+            margin: 30px 0;
+            background: linear-gradient(90deg, transparent, rgba(202, 164, 91, .5), transparent);
+        }
+
+        .login-heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .login-eyebrow {
+            color: #caa45b;
+            font-size: 10px;
+            letter-spacing: 3px;
+        }
+
+        .login-heading h2 {
+            color: #f0e9da;
+            font: 300 35px 'Newsreader', Georgia, serif;
+            margin: 12px 0;
+        }
+
+        .login-heading p {
+            color: #99968f;
+            font-size: 12px;
+        }
+
+        .login-form {
+            display: grid;
+            gap: 19px;
+        }
+
+        .login-form label {
+            color: #c9bea9;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .login-form input {
+            margin-top: 8px;
+            height: 48px;
+            padding: 0 14px;
+            background: #0c0c0b;
+            border: 1px solid #39352d;
+            border-radius: 6px;
+            color: #f0e9da;
+            transition: border-color .25s, box-shadow .25s;
+        }
+
+        .login-form input:focus {
+            outline: none;
+            border-color: #caa45b;
+            box-shadow: 0 0 0 3px rgba(202, 164, 91, .10);
+        }
+
+        .login-form input::placeholder {
+            color: #68645c;
+        }
+
+        .login-submit {
+            width: 100%;
+            min-height: 49px;
+            margin-top: 8px;
+            background: linear-gradient(110deg, #a98745, #e3c17a);
+            color: #17130b;
+            border: none;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            transition: transform .25s, box-shadow .25s;
+        }
+
+        .login-submit span {
+            margin-left: 9px;
+            font-size: 16px;
+        }
+
+        .login-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(202, 164, 91, .2);
+        }
+
+        .login-footer {
+            margin-top: 28px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(202, 164, 91, .18);
+            text-align: center;
+            color: #777168;
+            font-size: 9px;
+            letter-spacing: 2px;
+        }
+
+        .login-footer span {
+            color: #caa45b;
+            margin-right: 5px;
+        }
+
+        #loginStatus {
+            text-align: center;
+            overflow-wrap: anywhere;
+        }
+
+        @media (max-width: 520px) {
+            #loginPanel.login-screen {
+                min-height: 75vh;
+                padding: 30px 12px;
+            }
+
+            .login-card {
+                padding: 35px 22px 24px;
+            }
+
+            .login-brand h1 {
+                font-size: 27px;
+                letter-spacing: 3px;
+            }
+
+            .login-heading h2 {
+                font-size: 30px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .login-form input,
+            .login-submit {
+                transition: none;
+            }
+
+            .login-submit:hover {
+                transform: none;
+            }
+        }
+
+
+        /* =====================================
+   ARNABVISUALS — GLASS CINEMATIC EFFECT
+===================================== */
+
+        #loginPanel.login-screen {
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 50% 50%,
+                    rgba(202, 164, 91, .13), transparent 60%),
+                #090909;
+        }
+
+        /* Premium glass card */
+        .login-card {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg,
+                    rgba(38, 35, 29, .78),
+                    rgba(15, 15, 14, .88));
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(202, 164, 91, .45);
+            box-shadow:
+                0 25px 80px rgba(0, 0, 0, .65),
+                0 0 35px rgba(202, 164, 91, .09),
+                inset 0 1px 0 rgba(255, 255, 255, .07);
+            animation: loginEntrance 1s ease both;
+        }
+
+        /* Animated golden border light */
+        .login-card::before {
+            background: linear-gradient(90deg,
+                    transparent,
+                    #caa45b,
+                    #fff0bd,
+                    #caa45b,
+                    transparent);
+            background-size: 200% 100%;
+            animation: goldenBorder 5s linear infinite;
+        }
+
+        /* Soft golden ambient glow */
+        .login-card::after {
+            content: "";
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            top: -130px;
+            right: -100px;
+            border-radius: 50%;
+            background: rgba(202, 164, 91, .13);
+            filter: blur(55px);
+            pointer-events: none;
+            animation: glowFloat 6s ease-in-out infinite alternate;
+        }
+
+        /* Brand animation */
+        .login-brand {
+            animation: brandReveal 1.2s ease both;
+        }
+
+        /* Button golden glow */
+        .login-submit {
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 22px rgba(202, 164, 91, .12);
+        }
+
+        .login-submit:hover {
+            box-shadow:
+                0 8px 30px rgba(202, 164, 91, .30),
+                0 0 15px rgba(202, 164, 91, .12);
+        }
+
+        /* Smooth input focus */
+        .login-form input:focus {
+            box-shadow:
+                0 0 0 3px rgba(202, 164, 91, .10),
+                0 0 18px rgba(202, 164, 91, .10);
+        }
+
+        /* Animations */
+        @keyframes loginEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(22px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes goldenBorder {
+            from {
+                background-position: 100% 0;
+            }
+
+            to {
+                background-position: -100% 0;
+            }
+        }
+
+        @keyframes glowFloat {
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(-35px, 35px);
+            }
+        }
+
+        @keyframes brandReveal {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Accessibility */
+        @media (prefers-reduced-motion: reduce) {
+
+            .login-card,
+            .login-card::before,
+            .login-card::after,
+            .login-brand {
+                animation: none !important;
+            }
+        }
+
+
+        /* CINEMATIC AMBIENT GOLDEN LIGHT */
+
+        #loginPanel.login-screen::before,
+        #loginPanel.login-screen::after {
+            content: "";
+            position: absolute;
+            width: 280px;
+            height: 280px;
+            border-radius: 50%;
+            pointer-events: none;
+            filter: blur(65px);
+            z-index: 0;
+            opacity: .22;
+        }
+
+        #loginPanel.login-screen::before {
+            background: #b58a42;
+            top: 8%;
+            left: 12%;
+            animation: ambientLightOne 9s ease-in-out infinite alternate;
+        }
+
+        #loginPanel.login-screen::after {
+            background: #80602e;
+            bottom: 5%;
+            right: 12%;
+            animation: ambientLightTwo 11s ease-in-out infinite alternate;
+        }
+
+        @keyframes ambientLightOne {
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(90px, 100px);
+            }
+        }
+
+        @keyframes ambientLightTwo {
+            from {
+                transform: translate(0, 0);
+            }
+
+            to {
+                transform: translate(-90px, -80px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            #loginPanel.login-screen::before,
+            #loginPanel.login-screen::after {
+                animation: none;
+            }
+        }
+
+
+        /* TRUE PREMIUM FROSTED GLASS EFFECT */
+
+        #loginPanel.login-screen {
+            background:
+                radial-gradient(ellipse at 20% 20%, rgba(202, 164, 91, .20), transparent 45%),
+                radial-gradient(ellipse at 80% 80%, rgba(130, 100, 55, .16), transparent 45%),
+                linear-gradient(135deg, #171510, #080808);
+        }
+
+        #loginPanel .login-card {
+            background: rgba(35, 32, 26, 0.38) !important;
+            backdrop-filter: blur(28px) saturate(150%) !important;
+            -webkit-backdrop-filter: blur(28px) saturate(150%) !important;
+
+            border: 1px solid rgba(225, 190, 120, 0.42);
+
+            box-shadow:
+                0 20px 70px rgba(0, 0, 0, .45),
+                0 0 35px rgba(202, 164, 91, .13),
+                inset 0 1px 1px rgba(255, 255, 255, .13);
+        }
+
+
+        /* ARNABVISUALS CINEMATIC LOGIN BACKGROUND */
+
+        #loginPanel.login-screen {
+            min-height: 100vh;
+            width: 100%;
+            box-sizing: border-box;
+
+            background:
+                linear-gradient(rgba(5, 5, 5, 0.28),
+                    rgba(5, 5, 5, 0.38)),
+                url("./assets/login-background.png");
+
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+        }
+
+        /* Keep the glass login card above the background */
+        #loginPanel .login-card {
+            position: relative;
+            z-index: 2;
+        }
+
+        @media (max-width: 768px) {
+            #loginPanel.login-screen {
+                background-attachment: scroll;
+                background-position: center;
+            }
+        }
+
+
+        /* =========================================
+   ARNABVISUALS — FINAL CINEMATIC LOGIN
+========================================= */
+
+        /* Full-screen background without scrolling */
+        html:has(#loginPanel.login-screen:not(.hidden)),
+        body:has(#loginPanel.login-screen:not(.hidden)) {
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+        }
+
+        #loginPanel.login-screen {
+            position: fixed !important;
+            inset: 0 !important;
+            z-index: 9999;
+            width: 100% !important;
+            height: 100vh !important;
+            height: 100dvh !important;
+            min-height: 0 !important;
+            max-width: none !important;
+            margin: 0 !important;
+            padding: 20px !important;
+            box-sizing: border-box !important;
+
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+
+            overflow-y: auto;
+            background:
+                linear-gradient(rgba(0, 0, 0, .12),
+                    rgba(0, 0, 0, .20)),
+                url("./assets/login-background.png") center center / cover no-repeat !important;
+        }
+
+        /* More transparent premium glass card */
+        #loginPanel .login-card {
+            width: min(100%, 490px) !important;
+            max-width: 490px !important;
+            max-height: calc(100dvh - 40px);
+            overflow-y: auto;
+
+            padding: 28px 38px 22px !important;
+            margin: auto !important;
+            box-sizing: border-box;
+
+            background: rgba(20, 19, 17, .28) !important;
+            backdrop-filter: blur(20px) saturate(145%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
+
+            border: 1px solid rgba(230, 190, 110, .55);
+            border-radius: 18px;
+
+            box-shadow:
+                0 20px 65px rgba(0, 0, 0, .30),
+                0 0 35px rgba(202, 164, 91, .13),
+                inset 0 1px 1px rgba(255, 255, 255, .16);
+        }
+
+        /* Reduce excess vertical spacing */
+        #loginPanel .login-divider {
+            margin: 18px 0;
+        }
+
+        #loginPanel .login-heading {
+            margin-bottom: 18px;
+        }
+
+        #loginPanel .login-heading h2 {
+            margin: 8px 0;
+            font-size: 32px;
+        }
+
+        #loginPanel .login-form {
+            gap: 13px;
+        }
+
+        #loginPanel .login-form input {
+            height: 44px;
+        }
+
+        #loginPanel .login-submit {
+            min-height: 46px;
+            margin-top: 4px;
+        }
+
+        #loginPanel .login-footer {
+            margin-top: 18px;
+            padding-top: 13px;
+        }
+
+        /* Smaller screens */
+        @media (max-width: 600px) {
+            #loginPanel.login-screen {
+                padding: 12px !important;
+            }
+
+            #loginPanel .login-card {
+                padding: 25px 22px 18px !important;
+                max-height: calc(100dvh - 24px);
+            }
+
+            #loginPanel .login-brand h1 {
+                font-size: 27px;
+            }
+
+            #loginPanel .login-heading h2 {
+                font-size: 28px;
+            }
+        }
+
+
+        /* ULTRA TRANSPARENT ARNABVISUALS GLASS CARD */
+
+        #loginPanel .login-card {
+            background: rgba(10, 12, 15, 0.08) !important;
+
+            backdrop-filter: blur(16px) saturate(155%) !important;
+            -webkit-backdrop-filter: blur(16px) saturate(155%) !important;
+
+            border: 1px solid rgba(255, 220, 160, 0.65);
+
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.18),
+                inset 0 1px 1px rgba(255, 255, 255, 0.20),
+                0 0 30px rgba(255, 190, 90, 0.15);
+        }
+
+
+        /* Hide login screen after successful authentication */
+
+        #loginPanel.login-screen.hidden {
+            display: none !important;
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <header><b>ARNABVISUALS <span class="muted">/ STUDIO</span></b><a href="./index.html">← View public website</a>
+        </header>
+
+        <section id="loginPanel" class="login-screen">
+            <div class="login-card">
+
+                <div class="login-brand">
+                    <span class="login-star">✦</span>
+                    <h1>ARNAB<span>VISUALS</span></h1>
+                    <p>PRIVATE CREATIVE STUDIO</p>
+                </div>
+
+                <div class="login-divider"></div>
+
+                <div class="login-heading">
+                    <span class="login-eyebrow">WELCOME BACK</span>
+                    <h2>Studio Access</h2>
+                    <p>Sign in to manage your photography portfolio.</p>
+                </div>
+
+                <form id="loginForm" class="login-form">
+                    <label>
+                        Email Address
+                        <input id="email" type="email" autocomplete="username" placeholder="Enter your email" required>
+                    </label>
+
+                    <label>
+                        Password
+                        <input id="password" type="password" autocomplete="current-password"
+                            placeholder="Enter your password" required>
+                    </label>
+
+                    <button class="primary login-submit" type="submit">
+                        SIGN IN TO STUDIO <span>↗</span>
+                    </button>
+                </form>
+
+                <div class="status" id="loginStatus" role="status"></div>
+
+                <div class="login-footer">
+                    <span>✦</span> PRIVATE ACCESS · ARNABVISUALS
+                </div>
+
+            </div>
+        </section>
+
+        <section id="studio" class="hidden">
+            <aside class="admin-sidebar" id="adminSidebar">
+                <h3>STUDIO MENU</h3>
+                <button type="button" id="sidebarToggle" class="sidebar-toggle">
+                    ☰ Menu
+                </button>
+                <a href="#dashboardOverview">Dashboard</a>
+                <a href="#createAlbumSection">Create Album</a>
+                <a href="#uploadSection">Upload Photos</a>
+                <a href="#portraitSection">Website Portrait</a>
+                <a href="#recentUploadsSection">Recent Uploads</a>
+                <a href="#analyticsSection">Analytics</a>
+                <a href="#activitySection">Album Activity</a>
+                <a href="#albumsSection">Your Albums</a>
+                <a href="./index.html">View Website ↗</a>
+            </aside>
+            <div class="actions" style="justify-content:space-between">
+                <div>
+                    <h1>Content studio</h1>
+                    <p class="muted">Your photography, organised in one place.</p>
+                    <p class="topnote" id="adminIdentity"></p>
+                </div><button id="logout">Sign out</button>
+            </div>
+            <!-- PREMIUM WELCOME SECTION -->
+            <div class="welcome-banner">
+                <div>
+                    <p class="welcome-label">ARNABVISUALS / CREATIVE STUDIO</p>
+                    <h1>Welcome Back, Creator.</h1>
+                    <p class="welcome-description">
+                        Your creative space is ready. Manage your photographs,
+                        albums and visual stories from here.
+                    </p>
+                </div>
+                <div class="welcome-icon">✦</div>
+            </div>
+
+            <div class="stats" id="dashboardOverview" aria-label="Portfolio statistics">
+                <div class="stat">
+                    <small>Total albums</small>
+                    <strong id="statAlbums">—</strong>
+                </div>
+
+                <div class="stat">
+                    <small>Total photographs</small>
+                    <strong id="statPhotos">—</strong>
+                </div>
+
+                <div class="stat">
+                    <small>Published albums</small>
+                    <strong id="statPublished">—</strong>
+                </div>
+
+                <div class="stat">
+                    <small>Draft albums</small>
+                    <strong id="statDrafts">—</strong>
+                </div>
+
+                <div class="stat">
+                    <small>Storage used</small>
+                    <strong id="statStorage">Calculating...</strong>
+                </div>
+            </div>
+
+            <div class="panel" id="createAlbumSection">
+                <h2>Create an album</h2>
+                <form id="albumForm" class="formgrid"><label>Album title<input id="albumTitle" maxlength="90" required
+                            placeholder="e.g. Mountains & Travel"></label><label>Published date<input id="albumDate"
+                            type="date"></label><label class="full">Description<textarea id="albumDescription" rows="2"
+                            maxlength="500"
+                            placeholder="A short description of this collection"></textarea></label><label>Display
+                        order<input id="albumOrder" type="number" value="0"></label><label class="actions"
+                        style="align-self:end;display:flex;align-items:center"><input id="albumPublished"
+                            type="checkbox" checked style="width:auto"> Publish album</label>
+                    <div class="full actions"><button class="primary" type="submit">Create album</button></div>
+                </form>
+                <div class="status" id="albumStatus" role="status"></div>
+            </div>
+            <div class="panel" id="uploadSection">
+                <h2>Upload photographs</h2>
+                <form id="uploadForm" class="formgrid"><label>Choose album<select id="uploadAlbum"
+                            required></select></label>
+                    <div class="full">
+                        <label class="upload-dropzone" id="photoDropzone">
+                            <span class="upload-icon">↑</span>
+                            <strong>Drag & Drop Your Photos</strong>
+                            <span>or click here to browse files</span>
+                            <small>JPG, PNG, WebP or AVIF · Maximum 15 MB per image</small>
+                            <input id="photoFiles" type="file" accept="image/jpeg,image/png,image/webp,image/avif"
+                                multiple required>
+                        </label>
+                        <div id="photoFileInfo" class="small muted">
+                            No photos selected
+                        </div>
+                        <div id="photoPreviewGrid" class="photo-preview-grid"></div>
+                    </div><label class="full">Optional title prefix<input id="photoPrefix" maxlength="60"
+                            placeholder="e.g. Darjeeling morning"></label><label class="actions"
+                        style="display:flex;align-items:center"><input id="photoPublished" type="checkbox" checked
+                            style="width:auto"> Publish uploaded photos</label>
+                    <div class="full actions"><button class="primary" type="submit">Upload selected photos</button><span
+                            class="hint small">JPG, PNG, WebP or AVIF. Keep each image under 15 MB.</span></div>
+                </form>
+                <div class="status" id="uploadStatus" role="status"></div>
+                <div id="uploadProgressBox" hidden>
+                    <div class="upload-progress-header">
+                        <span id="uploadProgressText">Preparing uploads...</span>
+                        <strong id="uploadProgressPercent">0%</strong>
+                    </div>
+
+                    <div class="upload-progress-track">
+                        <div id="uploadProgressBar"></div>
+                    </div>
+                </div>
+
+            </div>
+            <div class="panel" id="portraitSection">
+                <h2>Website portrait</h2>
+                <p class="muted small">
+                    Upload or replace your personal portrait.
+                    This image will not appear in your photography albums.
+                </p>
+
+                <form id="portraitUploadForm">
+                    <label>
+                        Choose portrait
+                        <input id="portraitFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif"
+                            required>
+                    </label>
+
+                    <div class="actions" style="margin-top:16px">
+                        <button class="primary" type="submit">
+                            Upload portrait
+                        </button>
+                    </div>
+                </form>
+
+                <div class="status" id="portraitStatus" role="status"></div>
+            </div>
+
+
+            <div class="panel" id="recentUploadsSection">
+                <h2>Recent uploads</h2>
+                <p class="muted small">Your latest uploaded photographs.</p>
+                <div id="recentUploads">
+                    <div class="empty">Recent uploads will appear here.</div>
+                </div>
+            </div>
+
+            <div class="panel" id="analyticsSection">
+                <h2>Photo analytics</h2>
+                <p class="muted small">An overview of your photography portfolio.</p>
+
+                <div class="stats">
+                    <div class="stat">
+                        <small>Published photos</small>
+                        <strong id="analyticsPublished">—</strong>
+                    </div>
+
+                    <div class="stat">
+                        <small>Draft photos</small>
+                        <strong id="analyticsDrafts">—</strong>
+                    </div>
+
+                    <div class="stat">
+                        <small>Featured photos</small>
+                        <strong id="analyticsFeatured">—</strong>
+                    </div>
+
+                    <div class="stat">
+                        <small>Total albums</small>
+                        <strong id="analyticsAlbums">—</strong>
+                    </div>
+                </div>
+
+                <h3>Monthly upload trends</h3>
+                <div id="uploadTrends">
+                    <div class="empty">Upload statistics will appear here.</div>
+                </div>
+
+                <h3 style="margin-top:24px">Album performance</h3>
+                <div id="albumPerformance">
+                    <div class="empty">Album statistics will appear here.</div>
+                </div>
+            </div>
+
+
+            <div class="panel" id="activitySection">
+                <h2>Album activity</h2>
+                <p class="muted small">Recently created and updated collections.</p>
+
+                <div id="albumActivity">
+                    <div class="empty">Album activity will appear here.</div>
+                </div>
+            </div>
+
+
+            <div class="actions" id="albumsSection" style="justify-content:space-between">
+                <div>
+                    <h2 style="margin-bottom:4px">Your albums</h2>
+                    <p class="muted small">Edit, publish and manage the photographs in each collection.</p>
+                </div>
+            </div>
+            <div class="toolbar"><input id="albumSearch" type="search" placeholder="Search albums or photo titles…"
+                    aria-label="Search albums and photos"><select id="albumFilter" aria-label="Filter albums">
+                    <option value="all">All albums</option>
+                    <option value="published">Published</option>
+                    <option value="draft">Drafts</option>
+                </select><span class="hint small" id="resultCount"></span></div>
+            <div id="albumList">
+                <div class="empty">Loading albums…</div>
+            </div>
+        </section>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./supabase-config.js"></script>
+    <script src="./js/admin.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const sidebarLinks = document.querySelectorAll(
+                ".admin-sidebar a[href^='#']"
+            );
+
+            const sections = [...sidebarLinks]
+                .map(link => document.querySelector(link.getAttribute("href")))
+                .filter(Boolean);
+
+            function setActive(id) {
+                sidebarLinks.forEach(link => {
+                    link.classList.toggle(
+                        "active",
+                        link.getAttribute("href") === "#" + id
+                    );
+                });
+            }
+
+            sidebarLinks.forEach(link => {
+                link.addEventListener("click", () => {
+                    setActive(link.getAttribute("href").substring(1));
+                });
+            });
+
+            const observer = new IntersectionObserver(entries => {
+                const visible = entries
+                    .filter(entry => entry.isIntersecting)
+                    .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+                if (visible.length) {
+                    setActive(visible[0].target.id);
+                }
+            }, {
+                threshold: [0.2, 0.5, 0.8]
+            });
+
+            sections.forEach(section => observer.observe(section));
+
+            if (sections.length) {
+                setActive(sections[0].id);
+            }
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const toggle = document.getElementById("sidebarToggle");
+            const sidebar = document.getElementById("adminSidebar");
+
+            if (!toggle || !sidebar) return;
+
+            toggle.addEventListener("click", () => {
+                sidebar.classList.toggle("open");
+            });
+
+            sidebar.querySelectorAll("a[href^='#']").forEach(link => {
+                link.addEventListener("click", () => {
+                    sidebar.classList.remove("open");
+                });
+            });
+        });
+    </script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const dropzone = document.getElementById("photoDropzone");
+            const fileInput = document.getElementById("photoFiles");
+            const fileInfo = document.getElementById("photoFileInfo");
+
+            if (!dropzone || !fileInput || !fileInfo) return;
+
+            let previewUrls = [];
+
+            function showFiles(files) {
+                const previewGrid = document.getElementById("photoPreviewGrid");
+
+                previewUrls.forEach(url => URL.revokeObjectURL(url));
+                previewUrls = [];
+                previewGrid.innerHTML = "";
+
+                if (!files.length) {
+                    fileInfo.textContent = "No photos selected";
+                    return;
+                }
+
+                fileInfo.textContent = files.length + " photo(s) selected";
+
+                Array.from(files).forEach((file, index) => {
+                    if (!file.type.startsWith("image/")) return;
+
+                    const imageUrl = URL.createObjectURL(file);
+                    previewUrls.push(imageUrl);
+
+                    const card = document.createElement("div");
+                    card.className = "photo-preview-item";
+
+                    const image = document.createElement("img");
+                    image.src = imageUrl;
+                    image.alt = file.name;
+
+                    const name = document.createElement("div");
+                    name.className = "preview-name";
+                    name.textContent = file.name;
+
+                    const removeButton = document.createElement("button");
+                    removeButton.type = "button";
+                    removeButton.className = "preview-remove";
+                    removeButton.textContent = "× Remove";
+
+                    removeButton.addEventListener("click", () => {
+                        const updatedFiles = Array.from(fileInput.files);
+                        updatedFiles.splice(index, 1);
+
+                        const transfer = new DataTransfer();
+                        updatedFiles.forEach(file => transfer.items.add(file));
+
+                        fileInput.files = transfer.files;
+                        showFiles(fileInput.files);
+                    });
+
+                    card.appendChild(image);
+                    card.appendChild(name);
+                    card.appendChild(removeButton);
+                    previewGrid.appendChild(card);
+                });
+            }
+
+            fileInput.addEventListener("change", () => {
+                showFiles(fileInput.files);
+            });
+
+            ["dragenter", "dragover"].forEach(eventName => {
+                dropzone.addEventListener(eventName, event => {
+                    event.preventDefault();
+                    dropzone.classList.add("drag-over");
+                });
+            });
+
+            ["dragleave", "drop"].forEach(eventName => {
+                dropzone.addEventListener(eventName, event => {
+                    event.preventDefault();
+                    dropzone.classList.remove("drag-over");
+                });
+            });
+
+            dropzone.addEventListener("drop", event => {
+                const files = Array.from(event.dataTransfer.files);
+                const validFiles = files.filter(file =>
+                    ["image/jpeg", "image/png", "image/webp", "image/avif"]
+                        .includes(file.type)
+                );
+
+                if (!validFiles.length) {
+                    fileInfo.textContent = "Please drop valid image files.";
+                    return;
+                }
+
+                const transfer = new DataTransfer();
+                validFiles.forEach(file => transfer.items.add(file));
+                fileInput.files = transfer.files;
+
+                showFiles(fileInput.files);
+            });
+        });
+    </script>
+</body>
+
+</html>
