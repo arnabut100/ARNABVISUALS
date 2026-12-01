@@ -1,72 +1,159 @@
-# ARNABVISUALS — connected portfolio package
+# ARNABVISUALS
+### Cinematic Photography Portfolio & Creative Studio
 
-This package keeps the original **Visual Diaries** public-page structure, typography, gallery layout, album presentation, full-screen viewer and GSAP/ScrollTrigger motion. The only visible brand change is the subtle ARNABVISUALS wordmark in the navigation/footer. The backend is added alongside the original design.
+A personal photography portfolio designed to showcase visual stories, creative work and memorable moments through an elegant, cinematic web experience.
 
-## Included
+**Live Website:** Coming soon  
+**Admin Dashboard:** `/admin.html`
 
-- `index.html` — original public portfolio with a Supabase data loader; demo artwork remains as a local preview until real albums are published.
-- `admin.html` — private studio sign-in, album creation/edit/publish/unpublish/delete, multi-photo upload, photo title editing, featured/public toggles and photo deletion.
-- `supabase-config.js` — project URL and anon/public key placeholders.
-- `js/public-app.js` — reads only published albums/photos and replaces the demo content when the database has published content.
-- `js/admin.js` — Supabase Auth login and admin-only management UI.
-- `sql/supabase_setup.sql` — database schema, row-level security and Storage bucket/policies.
+---
 
-## Setup checklist
+## About the Project
 
-### 1. Create a Supabase project
+ARNABVISUALS is a photography portfolio website built to present photographs in a visually engaging and professional way.
 
-Create a project at https://supabase.com/. In **Project Settings → API**, copy:
-- Project URL
-- anon / publishable key
+The platform includes a public-facing portfolio and a private admin dashboard for managing albums, photographs and website content.
 
-Do **not** use or share the `service_role` / secret key in browser code.
+The design follows a premium black-and-gold visual identity with cinematic imagery, elegant typography and smooth interactions.
 
-### 2. Configure the website
+## Features
 
-Open `supabase-config.js` and replace the two placeholders:
+### Public Website
+- Cinematic homepage and photography presentation
+- Dynamic photography albums
+- Responsive photo galleries
+- Full-screen photo viewer
+- Smooth animations and interactive elements
+- About section with personal portrait
+- Contact form
+- Social media integration
+- Responsive desktop and mobile design
 
-```js
-window.ARNABVISUALS_SUPABASE = {
-  url: 'https://YOUR-PROJECT.supabase.co',
-  anonKey: 'YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY'
-};
+### Admin Dashboard
+- Secure Supabase authentication
+- Create and manage photo albums
+- Upload multiple photographs
+- Drag-and-drop photo uploads
+- Image previews before uploading
+- Photo compression and optimized image sizes
+- Reorder photographs
+- Select album cover images
+- Edit photo titles and visibility
+- Feature selected photographs
+- Delete individual or multiple photographs
+- Manage website portrait
+- Photo analytics and upload activity
+
+### Contact System
+- Contact form submissions
+- Supabase database integration
+- Email notifications through Supabase Edge Functions and Resend
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Website structure |
+| CSS3 | Styling and responsive design |
+| JavaScript | Website functionality |
+| Supabase | Authentication, database and storage |
+| Supabase Storage | Photograph management |
+| Supabase Edge Functions | Server-side email notifications |
+| Resend | Email delivery |
+| GSAP | Animations |
+| GitHub Pages | Static website hosting |
+
+## Project Structure
+
+```text
+ARNABVISUALS/
+│
+├── assets/
+│   ├── arnab-hero.png
+│   └── login-background.png
+│
+├── js/
+│   ├── admin.js
+│   ├── contact.js
+│   └── public-app.js
+│
+├── sql/
+│   └── supabase_setup.sql
+│
+├── index.html
+├── admin.html
+├── supabase-config.js
+└── README.md
 ```
 
-### 3. Create the database and Storage bucket
+## Getting Started
 
-In Supabase **SQL Editor**, run the complete file `sql/supabase_setup.sql`.
-This creates `albums`, `photos`, `admin_users`, the `portfolio-photos` Storage bucket and security policies.
-
-### 4. Create your administrator login
-
-In Supabase **Authentication → Users**, add your own user with your email and a strong password. Disable public sign-ups in Authentication settings. Then run this SQL, replacing the email with the exact email you added:
-
-```sql
-insert into public.admin_users (user_id)
-select id from auth.users where email = 'YOUR-ADMIN-EMAIL@example.com'
-on conflict (user_id) do nothing;
-```
-
-Only the user explicitly added to `admin_users` can manage albums or upload/delete images. There is no public sign-up form.
-
-### 5. Preview locally
-
-Because the app uses external Supabase JavaScript and browser modules, run it from a local web server rather than opening the HTML as a `file://` URL. For example, with Python installed:
+### 1. Clone the repository
 
 ```bash
-python -m http.server 8000
+git clone https://github.com/arnabut100/ARNABVISUALS.git
 ```
 
-Then open `http://localhost:8000` for the public site and `http://localhost:8000/admin.html` for the studio.
+### 2. Open the project
 
-### 6. Publish
+```bash
+cd ARNABVISUALS
+```
 
-Upload the whole folder to a static host such as Netlify, Vercel or GitHub Pages. Keep `index.html`, `admin.html`, `supabase-config.js`, `js/` and `sql/` in the same relative structure. Add your final site domain to Supabase Authentication → URL Configuration if you later use password recovery or email links.
+### 3. Configure Supabase
 
-## Important notes
+- Create a Supabase project.
+- Configure the required database tables.
+- Set up authentication and storage.
+- Configure the required Row Level Security (RLS) policies.
+- Add your Supabase project URL and publishable/anon key to `supabase-config.js`.
 
-- The actual live Supabase connection is **not active until you enter your own Project URL and anon/public key and run the SQL**. I cannot create or access your Supabase account on your behalf.
-- The `portfolio-photos` bucket is public for public portfolio image delivery. Only authenticated administrators can upload, update or delete objects. Draft image URLs should not be shared before publication.
-- The browser code contains only the anon/public key. Row Level Security and Storage policies enforce admin permissions; never put a service-role key in the website.
-- The contact form is still a visual form and does not send email. Email delivery requires a separate trusted server/Edge Function and mail provider.
-- The website retains the original demo artwork as a preview if no published albums exist. Replace it by uploading your own photos through `/admin.html` after setup.
+Never expose service-role keys, private API keys or passwords in frontend code.
+
+### 4. Run locally
+
+Open `index.html` using VS Code Live Server.
+
+Open `admin.html` to access the administration login page.
+
+## Deployment
+
+This project can be hosted using GitHub Pages.
+
+1. Open the repository Settings.
+2. Select Pages.
+3. Choose Deploy from a branch.
+4. Select the `main` branch and `/ (root)` folder.
+5. Save the configuration.
+6. Wait for GitHub Pages to publish the website.
+
+Configure the production website URL in Supabase authentication settings before testing the live website.
+
+## Security
+
+- Admin access is protected through Supabase authentication.
+- Database access should be protected with Row Level Security.
+- Storage access should use appropriate policies.
+- Never commit private credentials or secret API keys.
+- Hiding the admin page link does not replace authentication.
+
+## Author
+
+**Arnab Mali**
+
+Photography enthusiast and creator of ARNABVISUALS.
+
+Based in West Bengal, India.
+
+### Connect With Me
+
+- Instagram: [@arnabmali1211](https://www.instagram.com/arnabmali1211/)
+- Facebook: [Facebook Profile](https://www.facebook.com/share/1aYHZ5KcEX/)
+- X: [@MaliArnab](https://x.com/MaliArnab)
+- Email: arnabmali1211@gmail.com
+
+---
+
+*Collecting moments, one frame at a time.*
+
+© Arnab Mali | ARNABVISUALS
