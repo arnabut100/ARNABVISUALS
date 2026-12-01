@@ -1985,6 +1985,69 @@
   }
 }
 
+
+/* ARNABVISUALS — MOBILE LAYOUT FIX */
+@media (max-width: 760px) {
+
+  /* Reduce excessive vertical spacing */
+  .statement {
+    min-height: 72svh;
+    padding: 90px 22px;
+  }
+
+  .art-transition {
+    min-height: 55svh;
+    padding: 70px 20px;
+  }
+
+  /* Keep portrait and introduction in separate rows */
+  #about .about {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    gap: 32px;
+    align-items: start;
+  }
+
+  #about .about > .about-portrait {
+    grid-row: 1;
+    position: relative;
+    top: auto;
+    width: min(100%, 420px);
+    aspect-ratio: 4 / 5;
+    min-height: 0;
+    height: auto;
+    margin: 0 auto;
+  }
+
+  #about .about-portrait img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    object-fit: cover;
+  }
+
+  #about .about > div:not(.about-portrait) {
+    grid-row: 2;
+    position: relative;
+    min-width: 0;
+  }
+
+  /* Improve About section text */
+  #about .about p {
+    font-size: 16px;
+    line-height: 1.8;
+    margin-top: 0;
+    margin-bottom: 24px;
+  }
+
+  #about dl {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 18px;
+  }
+}
+
+
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
