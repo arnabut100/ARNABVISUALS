@@ -1861,193 +1861,231 @@
     }
 
 
-/* ===== ARNABVISUALS CINEMATIC FOOTER ===== */
+    /* ===== ARNABVISUALS CINEMATIC FOOTER ===== */
 
-.cinematic-footer {
-  position: relative;
-  overflow: hidden;
-  margin-top: 80px;
-  padding: 65px 7% 22px;
-  background:
-    radial-gradient(ellipse at 15% 10%, rgba(202,164,91,.12), transparent 45%),
-    linear-gradient(135deg, #10100f, #080808 65%, #15120d);
-  border-top: 1px solid rgba(202,164,91,.35);
-  color: #e8dfcc;
-}
+    .cinematic-footer {
+      position: relative;
+      overflow: hidden;
+      margin-top: 80px;
+      padding: 65px 7% 22px;
+      background:
+        radial-gradient(ellipse at 15% 10%, rgba(202, 164, 91, .12), transparent 45%),
+        linear-gradient(135deg, #10100f, #080808 65%, #15120d);
+      border-top: 1px solid rgba(202, 164, 91, .35);
+      color: #e8dfcc;
+    }
 
-.footer-main {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 50px;
-  max-width: 1250px;
-  margin: 0 auto 55px;
-}
+    .footer-main {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 50px;
+      max-width: 1250px;
+      margin: 0 auto 55px;
+    }
 
-.footer-brand h2 {
-  margin: 0 0 18px;
-  color: #f3ead8;
-  font-size: clamp(28px, 4vw, 43px);
-  letter-spacing: 5px;
-  font-weight: 700;
-}
+    .footer-brand h2 {
+      margin: 0 0 18px;
+      color: #f3ead8;
+      font-size: clamp(28px, 4vw, 43px);
+      letter-spacing: 5px;
+      font-weight: 700;
+    }
 
-.footer-brand h2 span {
-  color: #caa45b;
-}
+    .footer-brand h2 span {
+      color: #caa45b;
+    }
 
-.footer-tagline {
-  color: #c8bda8;
-  font-family: Georgia, serif;
-  font-size: 19px;
-  line-height: 1.7;
-}
+    .footer-tagline {
+      color: #c8bda8;
+      font-family: Georgia, serif;
+      font-size: 19px;
+      line-height: 1.7;
+    }
 
-.footer-location {
-  margin-top: 25px;
-  color: #a78b55;
-  font-size: 10px;
-  letter-spacing: 3px;
-}
+    .footer-location {
+      margin-top: 25px;
+      color: #a78b55;
+      font-size: 10px;
+      letter-spacing: 3px;
+    }
 
-.footer-social h3 {
-  color: #caa45b;
-  font-size: 12px;
-  letter-spacing: 3px;
-  margin: 8px 0 20px;
-}
+    .footer-social h3 {
+      color: #caa45b;
+      font-size: 12px;
+      letter-spacing: 3px;
+      margin: 8px 0 20px;
+    }
 
-/* Existing social links */
-.cinematic-footer #fsoc {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-}
+    /* Existing social links */
+    .cinematic-footer #fsoc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
 
-.cinematic-footer #fsoc a {
-  color: #d8cbb2;
-  transition: color .3s ease, transform .3s ease;
-}
+    .cinematic-footer #fsoc a {
+      color: #d8cbb2;
+      transition: color .3s ease, transform .3s ease;
+    }
 
-.cinematic-footer #fsoc a:hover {
-  color: #e8c270;
-  transform: translateY(-3px);
-}
+    .cinematic-footer #fsoc a:hover {
+      color: #e8c270;
+      transform: translateY(-3px);
+    }
 
-/* Bottom copyright area */
-.footer-bottom {
-  max-width: 1250px;
-  margin: 0 auto;
-  padding-top: 22px;
-  border-top: 1px solid rgba(202,164,91,.2);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 15px;
-}
+    /* Bottom copyright area */
+    .footer-bottom {
+      max-width: 1250px;
+      margin: 0 auto;
+      padding-top: 22px;
+      border-top: 1px solid rgba(202, 164, 91, .2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
 
-.footer-bottom p {
-  margin: 0;
-  color: #8f887b;
-  font-size: 11px;
-  letter-spacing: 1px;
-}
+    .footer-bottom p {
+      margin: 0;
+      color: #8f887b;
+      font-size: 11px;
+      letter-spacing: 1px;
+    }
 
-.cinematic-footer .admin-login-link {
-  margin: 0;
-  color: #caa45b;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-decoration: none;
-  transition: color .3s ease;
-}
+    .cinematic-footer .admin-login-link {
+      margin: 0;
+      color: #caa45b;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-decoration: none;
+      transition: color .3s ease;
+    }
 
-.cinematic-footer .admin-login-link:hover {
-  color: #fff0c9;
-  text-decoration: none;
-}
+    .cinematic-footer .admin-login-link:hover {
+      color: #fff0c9;
+      text-decoration: none;
+    }
 
-@media (max-width: 650px) {
-  .cinematic-footer {
-    padding: 45px 7% 20px;
-  }
+    @media (max-width: 650px) {
+      .cinematic-footer {
+        padding: 45px 7% 20px;
+      }
 
-  .footer-main {
-    flex-direction: column;
-    gap: 30px;
-    margin-bottom: 35px;
-  }
+      .footer-main {
+        flex-direction: column;
+        gap: 30px;
+        margin-bottom: 35px;
+      }
 
-  .footer-bottom {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-
-/* ARNABVISUALS — MOBILE LAYOUT FIX */
-@media (max-width: 760px) {
-
-  /* Reduce excessive vertical spacing */
-  .statement {
-    min-height: 72svh;
-    padding: 90px 22px;
-  }
-
-  .art-transition {
-    min-height: 55svh;
-    padding: 70px 20px;
-  }
-
-  /* Keep portrait and introduction in separate rows */
-  #about .about {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto;
-    gap: 32px;
-    align-items: start;
-  }
-
-  #about .about > .about-portrait {
-    grid-row: 1;
-    position: relative;
-    top: auto;
-    width: min(100%, 420px);
-    aspect-ratio: 4 / 5;
-    min-height: 0;
-    height: auto;
-    margin: 0 auto;
-  }
-
-  #about .about-portrait img {
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    object-fit: cover;
-  }
-
-  #about .about > div:not(.about-portrait) {
-    grid-row: 2;
-    position: relative;
-    min-width: 0;
-  }
-
-  /* Improve About section text */
-  #about .about p {
-    font-size: 16px;
-    line-height: 1.8;
-    margin-top: 0;
-    margin-bottom: 24px;
-  }
-
-  #about dl {
-    grid-template-columns: 1fr 1fr;
-    gap: 24px 18px;
-  }
-}
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
 
 
+    /* ARNABVISUALS — MOBILE LAYOUT FIX */
+    @media (max-width: 760px) {
+
+      /* Reduce excessive vertical spacing */
+      .statement {
+        min-height: 72svh;
+        padding: 90px 22px;
+      }
+
+      .art-transition {
+        min-height: 55svh;
+        padding: 70px 20px;
+      }
+
+      /* Keep portrait and introduction in separate rows */
+      #about .about {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        gap: 32px;
+        align-items: start;
+      }
+
+      #about .about>.about-portrait {
+        grid-row: 1;
+        position: relative;
+        top: auto;
+        width: min(100%, 420px);
+        aspect-ratio: 4 / 5;
+        min-height: 0;
+        height: auto;
+        margin: 0 auto;
+      }
+
+      #about .about-portrait img {
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: cover;
+      }
+
+      #about .about>div:not(.about-portrait) {
+        grid-row: 2;
+        position: relative;
+        min-width: 0;
+      }
+
+      /* Improve About section text */
+      #about .about p {
+        font-size: 16px;
+        line-height: 1.8;
+        margin-top: 0;
+        margin-bottom: 24px;
+      }
+
+      #about dl {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 18px;
+      }
+    }
+
+
+
+
+    /* ARNABVISUALS — CINEMATIC GALLERY LOADER */
+
+    .portfolio-loader {
+      grid-column: 1 / -1;
+      width: 100%;
+      min-height: 190px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      color: #caa45b;
+      font-size: 10px;
+      letter-spacing: 4px;
+    }
+
+    .portfolio-loader-ring {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(202, 164, 91, .2);
+      border-top-color: #d9953e;
+      border-radius: 50%;
+      animation: portfolioSpin 1.2s linear infinite;
+    }
+
+    @keyframes portfolioSpin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .portfolio-loader-ring {
+        animation: none;
+      }
+    }
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -2301,7 +2339,20 @@
       $('#track').innerHTML = A.filter(a => a.ph.length).map(a => `<button class="card alb" data-a="${a.id}" aria-label="Open album ${a.t}"><div class="frame"><img src="${a.ph[0].src}" alt="${a.t}" loading="lazy"></div><div class="cap"><b>${a.t}</b><span>${a.ph.length} photos</span></div><p>${a.d} Published ${fmt(a.date)}.</p></button>`).join('');
       if (window.ScrollTrigger) ScrollTrigger.refresh();
     }
-    renderPortfolio();
+    // Show cinematic loaders instead of temporary demo albums.
+    $('#feat').innerHTML = `
+  <div class="portfolio-loader">
+    <div class="portfolio-loader-ring"></div>
+    <span>DISCOVERING MOMENTS</span>
+  </div>
+`;
+
+    $('#track').innerHTML = `
+  <div class="portfolio-loader">
+    <div class="portfolio-loader-ring"></div>
+    <span>LOADING COLLECTION</span>
+  </div>
+`;
     window.__applyArnabVisualsData = function (remote) {
       if (!Array.isArray(remote) || !remote.length) return;
       A = remote; feat = [];
@@ -2882,6 +2933,18 @@
           subtree: true
         });
       }
+
+      // Prevent the gallery loader from running forever.
+      setTimeout(() => {
+        document.querySelectorAll('.portfolio-loader').forEach(loader => {
+          loader.innerHTML = `
+      <span>OUR COLLECTION IS TAKING A LITTLE LONGER</span>
+      <span style="letter-spacing:1px;color:#aaa;font-size:12px;">
+        Please refresh the page to try again.
+      </span>
+    `;
+        });
+      }, 15000);
     });
   </script>
 </body>
