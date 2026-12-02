@@ -2086,6 +2086,150 @@
         animation: none;
       }
     }
+
+
+    /* ARNABVISUALS — GLOBAL GOLD & GREY SKELETON */
+
+    .av-skeleton {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(110deg,
+          #171614 20%,
+          #292721 40%,
+          #393126 50%,
+          #292721 60%,
+          #171614 80%);
+      background-size: 250% 100%;
+      animation: avSkeletonShimmer 1.8s ease-in-out infinite;
+      border-radius: 5px;
+    }
+
+    @keyframes avSkeletonShimmer {
+      0% {
+        background-position: 100% 0;
+      }
+
+      100% {
+        background-position: -100% 0;
+      }
+    }
+
+    .av-skeleton-text {
+      height: 13px;
+      width: 65%;
+      margin: 12px 0;
+    }
+
+    .av-skeleton-title {
+      height: 30px;
+      width: 48%;
+      margin: 18px 0;
+    }
+
+    .av-skeleton-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+    }
+
+    .av-skeleton-card {
+      padding: 12px;
+      border: 1px solid rgba(202, 164, 91, .18);
+      border-radius: 9px;
+      background: #11100e;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .av-skeleton {
+        animation: none;
+      }
+    }
+
+    .av-skeleton-card {
+      padding: 0;
+    }
+
+    .av-skeleton-image {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+
+    .av-skeleton-card .frame {
+      width: 100%;
+    }
+
+    .av-skeleton-card {
+      padding: 0;
+    }
+
+    .av-skeleton-image {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+    }
+
+    .av-skeleton-card .frame {
+      width: 100%;
+    }
+
+    /* ABOUT PORTRAIT SKELETON */
+    .about-portrait {
+      position: relative;
+    }
+
+    .av-portrait-skeleton {
+      display: none;
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      border-radius: 6px;
+    }
+
+    .about-portrait.is-loading .av-portrait-skeleton {
+      display: block;
+    }
+
+    .about-portrait.is-loading #aboutPortraitFallback {
+      display: none;
+    }
+
+    /* HERO BACKGROUND LOADING SKELETON */
+
+    #top .hero-skeleton {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      border-radius: 0;
+      pointer-events: none;
+    }
+
+    /* HIDE HERO SKELETON AFTER IMAGE LOADS */
+    #top:not(.hero-is-loading) .hero-skeleton {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .5s ease, visibility .5s ease;
+    }
+
+    /* HIDE HERO CONTENT WHILE BACKGROUND LOADS */
+    #top.hero-is-loading .hero,
+    #top.hero-is-loading .scroll {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    /* SHOW HERO CONTENT AFTER BACKGROUND LOADS */
+    #top .hero,
+    #top .scroll {
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    #top:not(.hero-is-loading) .hero,
+    #top:not(.hero-is-loading) .scroll {
+      opacity: 1;
+      visibility: visible;
+    }
   </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
@@ -2095,8 +2239,10 @@
     <div><a href="#albums">ALBUMS</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></div>
   </nav>
 
-  <header id="top">
+  <header id="top" class="hero-is-loading">
     <img class="bg" id="heroimg" src="./assets/arnab-hero.png" alt="Camera overlooking a cinematic mountain sunset">
+
+    <div class="av-skeleton hero-skeleton" id="heroSkeleton" aria-hidden="true"></div>
 
     <div class="hero">
       <small>A PHOTOGRAPHY PLATFORM</small>
@@ -2174,8 +2320,11 @@
     <div class="about">
       <div class="ph about-portrait" id="aboutPortrait">
         <img id="aboutPortraitImage" alt="Portrait of Arnab Mali" loading="lazy" hidden>
+
+        <div class="av-skeleton av-portrait-skeleton" id="aboutPortraitSkeleton" aria-hidden="true"></div>
+
         <span id="aboutPortraitFallback">
-          Your portrait will appear here.
+          <!-- Your portrait will appear here. -->
         </span>
       </div>
       <div>
@@ -2331,28 +2480,63 @@
     // Hero + featured
     let feat = [[1, 0], [0, 3], [3, 1], [5, 2], [4, 0], [7, 4]];
     let fl = [];
+
     function renderPortfolio() {
-      fl = feat.map(([a, p]) => ({ ...A[a]?.ph[p], al: A[a]?.t })).filter(f => f && f.src);
+      fl = feat.map(([a, p]) => ({
+        ...A[a]?.ph[p],
+        al: A[a]?.t
+      })).filter(f => f && f.src);
 
-      $('#feat').innerHTML = fl.map((f, i) => `<button class="card c${i + 1}" data-f="${i}" aria-label="Open ${f.t}"><div class="frame"><img src="${f.src}" srcset="${f.srcSet || ''}" sizes="(max-width: 760px) 100vw, 50vw" alt="${f.t}" loading="lazy"></div><div class="cap"><b>${f.t}</b><span>${f.al}</span></div></button>`).join('');
+      $('#feat').innerHTML = fl.map((f, i) =>
+        `<button class="card c${i + 1}" data-f="${i}" aria-label="Open ${f.t}">
+      <div class="frame">
+        <img src="${f.src}" srcset="${f.srcSet || ''}" sizes="(max-width: 760px) 100vw, 50vw" alt="${f.t}" loading="lazy">
+      </div>
+      <div class="cap"><b>${f.t}</b><span>${f.al}</span></div>
+    </button>`
+      ).join('');
 
-      $('#track').innerHTML = A.filter(a => a.ph.length).map(a => `<button class="card alb" data-a="${a.id}" aria-label="Open album ${a.t}"><div class="frame"><img src="${a.ph[0].src}" alt="${a.t}" loading="lazy"></div><div class="cap"><b>${a.t}</b><span>${a.ph.length} photos</span></div><p>${a.d} Published ${fmt(a.date)}.</p></button>`).join('');
+      $('#track').innerHTML = A.filter(a => a.ph.length).map(a =>
+        `<button class="card alb" data-a="${a.id}" aria-label="Open album ${a.t}">
+      <div class="frame"><img src="${a.ph[0].src}" alt="${a.t}" loading="lazy"></div>
+      <div class="cap"><b>${a.t}</b><span>${a.ph.length} photos</span></div>
+      <p>${a.d} Published ${fmt(a.date)}.</p>
+    </button>`
+      ).join('');
+
       if (window.ScrollTrigger) ScrollTrigger.refresh();
     }
-    // Show cinematic loaders instead of temporary demo albums.
-    $('#feat').innerHTML = `
-  <div class="portfolio-loader">
-    <div class="portfolio-loader-ring"></div>
-    <span>DISCOVERING MOMENTS</span>
-  </div>
-`;
 
-    $('#track').innerHTML = `
-  <div class="portfolio-loader">
-    <div class="portfolio-loader-ring"></div>
-    <span>LOADING COLLECTION</span>
-  </div>
-`;
+
+    function renderPortfolioSkeleton() {
+      const featuredClasses = ['c1', 'c2', 'c3', 'c4', 'c5', 'c6'];
+
+      $('#feat').innerHTML = featuredClasses.map(cls => `
+    <div class="card ${cls} av-skeleton-card">
+      <div class="frame">
+        <div class="av-skeleton av-skeleton-image"></div>
+      </div>
+      <div class="cap">
+        <div class="av-skeleton av-skeleton-title"></div>
+      </div>
+    </div>
+  `).join('');
+
+      $('#track').innerHTML = Array(3).fill(`
+    <div class="card alb av-skeleton-card">
+      <div class="frame">
+        <div class="av-skeleton av-skeleton-image"></div>
+      </div>
+      <div class="cap">
+        <div class="av-skeleton av-skeleton-title"></div>
+      </div>
+      <div class="av-skeleton av-skeleton-text"></div>
+    </div>
+  `).join('');
+    }
+
+    renderPortfolioSkeleton();
+
     window.__applyArnabVisualsData = function (remote) {
       if (!Array.isArray(remote) || !remote.length) return;
       A = remote; feat = [];
@@ -2904,6 +3088,124 @@
   <script src="./js/contact.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      // HERO BACKGROUND SKELETON LOADING
+     
+      // HERO BACKGROUND SKELETON + CINEMATIC GSAP ENTRANCE
+      const hero = document.getElementById('top');
+      const heroImage = document.getElementById('heroimg');
+
+      if (hero && heroImage) {
+        let heroAnimationStarted = false;
+
+        const finishHeroLoading = () => {
+          if (heroAnimationStarted) return;
+          heroAnimationStarted = true;
+
+          // Show the page normally if the background image fails.
+          if (!heroImage.naturalWidth) {
+            hero.classList.remove('hero-is-loading');
+            return;
+          }
+
+          // Respect reduced-motion preferences.
+          if (
+            window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+            !window.gsap
+          ) {
+            hero.classList.remove('hero-is-loading');
+            return;
+          }
+
+          const small = hero.querySelector('.hero small');
+          const arnab = hero.querySelector('.arnab-word');
+          const visuals = hero.querySelector('.visuals-wrap');
+          const subtitle = hero.querySelector('.hero p.sub');
+          const tagline = hero.querySelector('.hero .q');
+          const scroll = hero.querySelector('.scroll');
+
+          // Prepare text before revealing it.
+          gsap.set(small, { autoAlpha: 0, y: 15 });
+          gsap.set(arnab, { autoAlpha: 0, y: 55 });
+          gsap.set(visuals, { autoAlpha: 0, y: 45 });
+          gsap.set(subtitle, { autoAlpha: 0, y: 18 });
+          gsap.set(tagline, { autoAlpha: 0, y: 18 });
+          gsap.set(scroll, { autoAlpha: 0 });
+
+          // Remove the background skeleton.
+          hero.classList.remove('hero-is-loading');
+
+          // Start the cinematic entrance.
+          const intro = gsap.timeline();
+
+          intro.fromTo(
+            heroImage,
+            { scale: 1.08 },
+            { scale: 1, duration: 2.5, ease: 'power2.out' },
+            0
+          );
+
+          if (small) {
+            intro.to(small, {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.7,
+              ease: 'power2.out'
+            }, 0.2);
+          }
+
+          if (arnab) {
+            intro.to(arnab, {
+              autoAlpha: 1,
+              y: 0,
+              duration: 1.1,
+              ease: 'power3.out'
+            }, 0.4);
+          }
+
+          if (visuals) {
+            intro.to(visuals, {
+              autoAlpha: 1,
+              y: 0,
+              duration: 1.1,
+              ease: 'power3.out'
+            }, 0.8);
+          }
+
+          if (subtitle) {
+            intro.to(subtitle, {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.8,
+              ease: 'power2.out'
+            }, 1.4);
+          }
+
+          if (tagline) {
+            intro.to(tagline, {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.9,
+              ease: 'power2.out'
+            }, 1.8);
+          }
+
+          if (scroll) {
+            intro.to(scroll, {
+              autoAlpha: 1,
+              duration: 0.8
+            }, 2.1);
+          }
+        };
+
+        heroImage.addEventListener('load', finishHeroLoading, { once: true });
+        heroImage.addEventListener('error', finishHeroLoading, { once: true });
+
+        // Handle an image that loaded before this script ran.
+        if (heroImage.complete) {
+          finishHeroLoading();
+        }
+      }
+
       function activateImageLoading() {
         document.querySelectorAll('.alb .frame img').forEach(img => {
           if (img.complete && img.naturalWidth > 0) {
